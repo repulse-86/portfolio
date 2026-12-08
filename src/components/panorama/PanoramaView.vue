@@ -7,6 +7,7 @@ import ExperiencePanel from './ExperiencePanel.vue'
 import ContactPanel from './ContactPanel.vue'
 import FooterPanel from './FooterPanel.vue'
 import ProjectDetail from './ProjectDetail.vue'
+import ScrollHint from './ScrollHint.vue'
 import { useTurnstileAnimation } from '@/composables/useTurnstileAnimation'
 import { useWheelPager } from '@/composables/useWheelPager'
 import { prefersReducedMotion } from '@/utils/media'
@@ -270,6 +271,8 @@ defineExpose({ scrollToSection, scrollToStep: goToStep })
                 </section>
             </div>
         </main>
+
+        <ScrollHint v-if="!selectedProject" />
 
         <ProjectDetail
             v-if="selectedProject"

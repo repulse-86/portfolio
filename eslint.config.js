@@ -28,6 +28,8 @@ export default [
                     HTMLDialogElement: 'readonly',
                     Element: 'readonly',
                     EventTarget: 'readonly',
+                    MediaQueryList: 'readonly',
+                    MediaQueryListEvent: 'readonly',
                     getComputedStyle: 'readonly',
                     requestAnimationFrame: 'readonly',
                     cancelAnimationFrame: 'readonly',
