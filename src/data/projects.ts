@@ -377,6 +377,28 @@ const projectsRaw: ProjectInput[] = [
             'https://i.imgur.com/ddtDWZEl.jpg',
         ],
     },
+    {
+        id: '15',
+        category: 'personal',
+        techLabel: 'Personal',
+        techStack: 'C# & XAML, Spring Boot',
+        title: 'Wikifeed',
+        description:
+            'Wikipedia feed reader for Windows Phone 8.1 backed by a Spring Boot API. Browse a rotating feed of Wikipedia articles in your preferred language, filter by category tags, like articles to personalize your feed, and read full articles with extracts and thumbnails.\n- Windows Phone 8.1 WinRT app (C# & XAML) with localized resources in 10 languages, Live Tile support, and app bar commands\n- Chunked infinite scrolling with session-based dedupe, personalized vs. random feed modes, article text prefetching, and retry/backoff for unreliable networks\n- Spring Boot REST API wrapping the Wikipedia API with feed, article, and per-session scroll endpoints\n- Rate limiting, response caching, circuit breaking, and non-repeating session scroll queues\n- Multi-language article support with language fallback',
+        shortDescription:
+            'Wikipedia feed reader for Windows Phone 8.1 (C# & XAML) backed by a Spring Boot API. Rotating article feed with category filtering, personalized likes, chunked scrolling, and full article reading.',
+        demoUrl: 'https://store.live.net.co/app/1032',
+        images: [
+            'https://i.imgur.com/xnyussD.png',
+            'https://i.imgur.com/xFU6pp5.png',
+            'https://i.imgur.com/VSclI0n.png',
+        ],
+        thumbnailImages: [
+            'https://i.imgur.com/xnyussDl.jpg',
+            'https://i.imgur.com/xFU6pp5l.jpg',
+            'https://i.imgur.com/VSclI0nl.jpg',
+        ],
+    },
 ]
 
 export const projects = projectsRaw.map((p) => ({
