@@ -12,54 +12,76 @@ defineEmits<{
 </script>
 
 <template>
-    <section id="contact" class="scroll-mt-24 max-w-2xl mx-auto text-center space-y-10 py-12">
-        <div class="space-y-4">
-            <span class="text-xs uppercase font-bold tracking-widest text-brand-600">Contact</span>
-            <h2 class="text-3xl font-bold tracking-tight">Let's Connect</h2>
-            <p class="text-zinc-600 dark:text-zinc-400 font-light leading-relaxed max-w-lg mx-auto">
+    <section
+        id="contact"
+        class="relative flex min-h-[30rem] scroll-mt-24 flex-col justify-between sm:min-h-[40rem]"
+    >
+        <div class="space-y-6 w-full">
+            <div class="space-y-4">
+                <span class="text-xs uppercase font-bold tracking-widest text-brand-600"
+                    >Contact</span
+                >
+                <h2
+                    class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-none lowercase"
+                >
+                    let's connect.
+                </h2>
+            </div>
+            <p
+                class="text-base sm:text-lg leading-relaxed font-light text-zinc-600 dark:text-zinc-400 max-w-lg"
+            >
                 {{ contactIntro }}
             </p>
         </div>
 
-        <div
-            class="p-6 bg-white dark:bg-zinc-900/30 border border-zinc-200 dark:border-zinc-900 rounded-xl space-y-4 shadow-sm"
+        <svg
+            class="pointer-events-none block mt-4 mb-4 ml-[32%] w-36 h-36 text-blue-500 dark:text-blue-500 animate-pulse sm:absolute sm:left-[42%] sm:top-[26%] sm:mt-0 sm:mb-0 sm:ml-0 sm:w-60 sm:h-60 lg:w-72 lg:h-72"
+            viewBox="0 0 100 100"
+            fill="none"
+            aria-hidden="true"
         >
-            <span class="text-xs font-bold text-zinc-500 uppercase tracking-wide block"
-                >Contact Details</span
+            <g transform="rotate(45 50 50)">
+                <line x1="-12" y1="50" x2="94" y2="50" stroke="currentColor" stroke-width="2" />
+                <polygon points="100,50 88,43 88,57" fill="currentColor" />
+            </g>
+        </svg>
+
+        <div class="mt-auto w-full pt-0 pb-6 flex flex-col items-end gap-4 sm:pt-12">
+            <a
+                :href="`mailto:${email}`"
+                class="text-base sm:text-2xl md:text-3xl font-extrabold tracking-tight hover:underline decoration-4 underline-offset-4 break-words text-right"
             >
-            <div
-                class="flex flex-col sm:flex-row items-center justify-between gap-4 border border-zinc-200 dark:border-zinc-800 p-4 rounded-lg bg-zinc-50 dark:bg-zinc-950"
+                {{ email }}
+            </a>
+
+            <button
+                type="button"
+                class="border border-zinc-300 dark:border-zinc-700 px-4 py-2 text-xs font-bold uppercase tracking-widest text-zinc-900 dark:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors w-max whitespace-nowrap shrink-0"
+                @click="$emit('copy')"
             >
-                <span class="text-sm font-mono font-medium truncate select-all">{{ email }}</span>
-                <button
-                    class="inline-flex items-center text-xs font-semibold text-brand-600 hover:text-brand-700 dark:text-brand-100 dark:hover:text-brand-200 transition-colors flex-shrink-0"
-                    @click="$emit('copy')"
-                >
-                    <i class="ph ph-copy mr-1 text-base" /> <span>{{ copyBtnText }}</span>
-                </button>
-            </div>
+                {{ copyBtnText }}
+            </button>
         </div>
 
-        <div class="space-y-3 pt-2">
-            <h4 class="text-xs font-bold text-zinc-500 uppercase tracking-wide">
-                John Kenneth B. Ornias
-            </h4>
-            <div class="flex justify-center gap-4">
+        <div class="mt-6 flex flex-col sm:flex-row sm:items-end justify-end gap-6 w-full">
+            <div
+                class="flex flex-col sm:flex-row gap-2 sm:gap-8 text-xs font-bold uppercase tracking-widest text-zinc-600 dark:text-zinc-400"
+            >
                 <a
                     :href="githubUrl"
                     target="_blank"
-                    class="p-2.5 rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-all"
-                    aria-label="GitHub Profile"
+                    rel="noopener noreferrer"
+                    class="hover:underline underline-offset-4 flex items-center gap-1.5"
                 >
-                    <i class="ph ph-github-logo text-xl" />
+                    GitHub <span class="text-base leading-none">↗</span>
                 </a>
                 <a
                     :href="featuredDemoUrl"
                     target="_blank"
-                    class="p-2.5 rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-all"
-                    aria-label="NextCall Live Demo"
+                    rel="noopener noreferrer"
+                    class="hover:underline underline-offset-4 flex items-center gap-1.5"
                 >
-                    <i class="ph ph-globe text-xl" />
+                    Live Demo <span class="text-base leading-none">↗</span>
                 </a>
             </div>
         </div>
