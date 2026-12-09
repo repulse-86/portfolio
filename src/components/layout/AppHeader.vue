@@ -38,12 +38,15 @@ const navLinks = computed<NavLink[]>(() => {
         : [about, experience, projects, contact]
 })
 
-const isActive = (link: NavLink) =>
-    Boolean(props.panoramaMode) && props.activeSection === link.section
+const isActive = (link: NavLink) => props.activeSection === link.section
 
 const handleNavClick = (link: NavLink, event: MouseEvent) => {
     mobileMenuOpen.value = false
-    if (!props.panoramaMode) return
+
+    if (!props.panoramaMode) {
+        emit('sectionClick', link.section)
+        return
+    }
 
     event.preventDefault()
     emit('sectionClick', link.section)
@@ -51,7 +54,11 @@ const handleNavClick = (link: NavLink, event: MouseEvent) => {
 
 const handleBrandClick = (event: MouseEvent) => {
     mobileMenuOpen.value = false
-    if (!props.panoramaMode) return
+
+    if (!props.panoramaMode) {
+        emit('sectionClick', 'about')
+        return
+    }
 
     event.preventDefault()
     emit('sectionClick', 'about')
@@ -87,19 +94,15 @@ const handleBrandClick = (event: MouseEvent) => {
                     :key="link.section"
                     :href="link.href"
                     :class="[
-                        'relative py-1 transition-colors',
+                        'nav-link relative py-1 transition-colors',
                         isActive(link)
-                            ? 'text-brand-600 dark:text-brand-100'
+                            ? 'is-active text-brand-600 dark:text-brand-100'
                             : 'text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white',
                     ]"
                     :aria-current="isActive(link) ? 'page' : undefined"
                     @click="handleNavClick(link, $event)"
                 >
                     {{ link.label }}
-                    <span
-                        v-if="isActive(link)"
-                        class="absolute inset-x-0 -bottom-1 h-0.5 bg-brand-600"
-                    />
                 </a>
             </nav>
 
@@ -154,6 +157,22 @@ const handleBrandClick = (event: MouseEvent) => {
 </template>
 
 <style scoped>
+.nav-link::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: -0.25rem;
+    height: 2px;
+    background-color: var(--color-brand-600);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 200ms ease;
+}
+
+.nav-link.is-active::after {
+    transform: scaleX(1);
+}
+
 .mobile-menu-enter-active,
 .mobile-menu-leave-active {
     transition: transform 480ms cubic-bezier(0.22, 1, 0.36, 1);

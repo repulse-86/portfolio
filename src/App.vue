@@ -51,7 +51,11 @@ watch(
 )
 
 const handleSectionClick = (section: PanoramaSection) => {
-    if (!panoramaMode.value) return
+    if (!panoramaMode.value) {
+        activeSection.value = section
+        return
+    }
+
     panoramaRef.value?.scrollToSection(section)
 }
 </script>
