@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import type { Project, ProjectCategory } from '@/types'
-import ProjectCard from '@/components/standard/ProjectCard.vue'
+import MasonryProjectCard from '@/components/standard/MasonryProjectCard.vue'
 import ProjectDetailDialog from '@/components/standard/ProjectDetailDialog.vue'
 import CategoryFilter from '@/components/standard/CategoryFilter.vue'
 
@@ -41,7 +41,7 @@ const closeModal = () => {
         </div>
 
         <div class="projects">
-            <ProjectCard
+            <MasonryProjectCard
                 v-for="project in projects"
                 :id="project.id"
                 :key="project.id"

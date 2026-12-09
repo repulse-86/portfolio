@@ -3,7 +3,7 @@ import { computed, watch } from 'vue'
 import type { Project } from '@/types'
 import { useMediaQuery } from '@/composables/useMediaQuery'
 import { paginate } from '@/utils/paginate'
-import ProjectCard from './ProjectCard.vue'
+import PanoramaProjectCard from './PanoramaProjectCard.vue'
 
 const props = defineProps<{
     projects: Project[]
@@ -58,7 +58,7 @@ const pageDelay = (index: number) => `${(props.revealStart ?? 0) + index * PAGE_
                     <div
                         class="flex-1 grid grid-cols-2 sm:grid-cols-3 auto-rows-min content-start gap-4"
                     >
-                        <ProjectCard
+                        <PanoramaProjectCard
                             v-for="project in page"
                             :key="project.id"
                             :project="project"
