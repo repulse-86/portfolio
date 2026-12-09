@@ -2,8 +2,10 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import type { Project, ProjectCategory } from '@/types'
 import MasonryProjectCard from '@/components/standard/MasonryProjectCard.vue'
+import PivotProjectCard from '@/components/standard/PivotProjectCard.vue'
 import ProjectDetailDialog from '@/components/standard/ProjectDetailDialog.vue'
 import CategoryFilter from '@/components/standard/CategoryFilter.vue'
+import PivotCarousel from '@/components/shared/PivotCarousel.vue'
 import { useMediaQuery } from '@/composables/useMediaQuery'
 import Masonry from 'masonry-layout'
 
@@ -19,6 +21,7 @@ const emit = defineEmits<{
 const selectedProject = ref<Project | null>(null)
 
 const visibleProjects = computed(() => props.projects.slice(0, 6))
+const projectKey = (project: Project) => project.id
 const isMobile = useMediaQuery('(max-width: 767px)')
 
 const gridEl = ref<HTMLElement | null>(null)
@@ -101,10 +104,8 @@ const closeModal = () => {
 </script>
 
 <template>
-    <section id="projects" class="scroll-mt-24 space-y-12">
-        <div
-            class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-zinc-200 dark:border-zinc-900 pb-6"
-        >
+    <section id="projects" class="scroll-mt-24 sm:space-y-12">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-4">
             <div class="space-y-4">
                 <span class="text-xs uppercase font-bold tracking-widest text-brand-600"
                     >Selected Works</span
@@ -112,8 +113,29 @@ const closeModal = () => {
                 <h2 class="text-3xl font-bold tracking-tight">Recent Projects</h2>
             </div>
 
-            <CategoryFilter :active-filter="activeFilter" @select="emit('filter', $event)" />
+            <div class="hidden md:block">
+                <CategoryFilter :active-filter="activeFilter" @select="emit('filter', $event)" />
+            </div>
         </div>
+
+        <PivotCarousel
+            :items="visibleProjects"
+            :get-key="projectKey"
+            class="-mx-6 md:hidden"
+            @select="openProject"
+        >
+            <template #title="{ item: project }">
+                {{ project.pivotTitle }}
+            </template>
+
+            <template #default="{ item: project }">
+                <PivotProjectCard
+                    :title="project.title"
+                    :description="project.description"
+                    :thumbnail-images="project.thumbnailImages"
+                />
+            </template>
+        </PivotCarousel>
 
         <div ref="gridEl" class="projects hidden md:block">
             <MasonryProjectCard
