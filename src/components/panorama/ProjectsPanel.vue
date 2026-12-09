@@ -45,7 +45,7 @@ const pageDelay = (index: number) => `${(props.revealStart ?? 0) + index * PAGE_
         >
             <div class="panorama-intro-section flex flex-col h-full">
                 <div class="panorama-hover-scroll flex flex-col h-full overflow-y-auto pb-8">
-                    <div class="mb-4 flex items-baseline justify-between">
+                    <div class="mb-4 flex items-baseline justify-between gap-4">
                         <h2
                             class="text-2xl sm:text-3xl font-normal lowercase tracking-tight"
                             :class="{ invisible: pageIdx > 0 }"

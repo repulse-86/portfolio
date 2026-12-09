@@ -49,7 +49,7 @@ onUnmounted(() => {
 
 <template>
     <div
-        class="group relative block aspect-[4/3] w-full self-start overflow-hidden rounded-xl border border-zinc-200 bg-zinc-100 text-left shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-600/60 hover:shadow-xl dark:border-zinc-800 dark:bg-zinc-900"
+        class="group relative block aspect-[4/3] w-full self-start overflow-hidden border border-zinc-400 bg-zinc-100 text-left shadow-sm transition-all duration-300  hover:border-brand-600/60 hover:shadow-xl dark:border-zinc-800 dark:bg-zinc-900"
         :class="{ 'tile-animate': animating }"
     >
         <div

@@ -22,7 +22,7 @@ const categories: { label: string; value: ProjectCategory }[] = [
             v-for="cat in categories"
             :key="cat.value"
             :class="[
-                'px-4 py-2 text-xs font-semibold rounded-lg border transition-all whitespace-nowrap',
+                'px-4 py-2 text-xs font-semibold border transition-all whitespace-nowrap',
                 activeFilter === cat.value
                     ? 'bg-zinc-900 text-white dark:bg-white dark:text-neutral-950 border-zinc-900 dark:border-white'
                     : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white border-transparent hover:border-zinc-300 dark:hover:border-zinc-800',

@@ -23,14 +23,14 @@ import { headline, intro } from '@/data/profile'
         <div class="flex flex-col sm:flex-row gap-4">
             <a
                 href="#projects"
-                class="inline-flex items-center justify-center px-6 py-3.5 bg-brand-600 hover:bg-brand-700 text-white font-medium rounded-lg shadow-sm transition-all text-sm group"
+                class="inline-flex items-center justify-center px-6 py-3.5 bg-brand-600 hover:bg-brand-700 text-white font-medium shadow-sm transition-all text-sm group"
             >
                 Explore My Projects
                 <i class="ph ph-arrow-right ml-2 group-hover:translate-x-1 transition-transform" />
             </a>
             <a
                 href="#contact"
-                class="inline-flex items-center justify-center px-6 py-3.5 bg-white hover:bg-zinc-100 dark:bg-zinc-900 dark:hover:bg-zinc-800 text-zinc-900 dark:text-zinc-100 font-medium rounded-lg border border-zinc-200 dark:border-zinc-800 transition-all text-sm"
+                class="inline-flex items-center justify-center px-6 py-3.5 bg-white hover:bg-zinc-100 dark:bg-zinc-900 dark:hover:bg-zinc-800 text-zinc-900 dark:text-zinc-100 font-medium border border-zinc-200 dark:border-zinc-800 transition-all text-sm"
             >
                 Get in Touch
             </a>
