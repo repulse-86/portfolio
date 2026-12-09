@@ -7,7 +7,6 @@ import { useWheelPager } from '@/composables/useWheelPager'
 import { prefersReducedMotion } from '@/utils/media'
 import { paginate } from '@/utils/paginate'
 import { findNearestIndex, getSnapPoints } from '@/utils/scroll'
-import ProjectDescription from '@/components/shared/ProjectDescription.vue'
 import ImageLightbox from '@/components/shared/ImageLightbox.vue'
 
 const props = defineProps<{
@@ -52,6 +51,13 @@ const {
     next: nextImage,
     handleKeydown: handleLightboxKeydown,
 } = useLightbox(() => props.project.images, { preventDefault: true })
+
+const descriptionParagraphs = computed(() =>
+    props.project.description
+        .split(/\n\s*\n/)
+        .map((paragraph) => paragraph.trim())
+        .filter(Boolean),
+)
 
 const itemsPerPage = computed(() => (wide.value ? 9 : 6))
 const galleryPages = computed(() => paginate(props.project.images, itemsPerPage.value))
@@ -128,17 +134,19 @@ onUnmounted(() => {
                         </button>
 
                         <div class="mt-6 space-y-5">
-                            <div class="space-y-1">
-                                <span
-                                    class="font-mono text-xs font-semibold tracking-wider text-brand-600 uppercase"
-                                >
-                                    {{ project.techLabel }}
-                                </span>
-                                <ProjectDescription
-                                    :html="project.descriptionHtml"
-                                    class="prose prose-sm max-w-none text-sm leading-relaxed font-light text-zinc-600 prose-zinc dark:prose-invert dark:text-zinc-400"
-                                />
+                            <div
+                                class="space-y-3 text-sm leading-relaxed font-light text-black dark:text-white"
+                            >
+                                <p v-for="(paragraph, index) in descriptionParagraphs" :key="index">
+                                    {{ paragraph }}
+                                </p>
                             </div>
+
+                            <div
+                                v-if="project.descriptionHtml"
+                                class="project-description prose prose-sm max-w-none text-sm leading-relaxed font-light text-black dark:text-white"
+                                v-html="project.descriptionHtml"
+                            />
 
                             <div
                                 class="flex flex-wrap items-center gap-4 border-t border-zinc-200 pt-4 dark:border-zinc-800"
@@ -161,9 +169,6 @@ onUnmounted(() => {
                                     <i class="ph ph-arrow-up-right text-base" />
                                     View Live Demo
                                 </a>
-                                <span v-else class="text-xs font-semibold text-zinc-500">
-                                    {{ project.techLabel }} project
-                                </span>
                             </div>
                         </div>
                     </div>

@@ -1,18 +1,16 @@
 import type { ProjectInput } from '@/types'
-import { projectDescriptions, projectShortDescriptions } from './projectDescriptions'
+import { projectDescriptions } from './projectDescriptions'
 
 const projectsRaw: ProjectInput[] = [
     {
         id: '01',
         category: 'systems',
-        techLabel: 'System',
         title: 'NextCall Queue System',
+        pivotTitle: 'nextcall',
         description:
-            'Modern, browser-based queue management system for banks, clinics, government offices, retail stores, and service centers.\n- Multi-tenant branch management with configurable services, windows, and staff across Basic/Pro/Enterprise plans\n- Real-time WebSocket engine powers live display boards with flash animations, bell alerts, and voice announcements\n- Public self-service kiosk with spam protection, thermal receipt printing, and role-based portals for Super Admin, Org Admin, Manager, and Staff\n- Staff workspace supports one-click service selection, window claiming, queue search, and status transitions\n- Security includes JWT auth with refresh token rotation, device fingerprinting, BCrypt passwords, and rate-limited WebSocket handshakes',
-        shortDescription:
-            'Modern, browser-based queue management system for banks, clinics, government offices, retail stores, and service centers.\n- Multi-tenant branch management with configurable services, windows, and staff\n- Real-time WebSocket engine with live display boards, bell alerts, and voice announcements\n- Public self-service kiosk with role-based portals for Super Admin, Org Admin, Manager, and Staff\n- Staff workspace with one-click service selection and queue search...',
+            'Modern, browser-based queue management system for banks, clinics, government offices, retail stores, and service centers.\n\nWhat ties it together is the multi-tenant model: each organization configures its own services, windows, and staff, and the same platform powers the public display, the kiosk, and the staff workspace.',
         demoUrl: 'https://nextcall-iedp.onrender.com/',
-        techStack: 'SpringBoot, Vue, Tailwind, WebSocket, MySQL',
+        techStack: 'Spring Boot, Vue, Tailwind, WebSocket, MySQL',
         images: [
             'https://i.imgur.com/HWShNcN.png',
             'https://i.imgur.com/gVEP22W.png',
@@ -68,88 +66,12 @@ const projectsRaw: ProjectInput[] = [
     },
     {
         id: '02',
-        category: 'systems',
-        techLabel: 'System',
-        techStack: 'Laravel, Inertia & MySQL',
-        title: 'Bus Booking System',
-        description:
-            'Bus booking platform built with Laravel and Vue 3 with two user roles: admin and customer.\n- Customers browse 15 buses across multiple destinations with filtering by date, location, and bus type, and select seats through an interactive grid with real-time availability checking\n- Three-status workflow of pending, approved, and declined with payment receipt upload and queued email notifications\n- Laravel Reverb WebSocket broadcasting provides live status updates to the customer dashboard\n- Admins approve or decline bookings with optional decline reasons and view an analytics dashboard with ApexCharts for bookings by bus type, cumulative monthly sales, and new user growth\n- Week-of-month bus scheduling with cached listings, profile management with 2FA, repository and service layer architecture, and Inertia.js SPA frontend with responsive navigation and reusable Vue components',
-        shortDescription:
-            'Bus booking platform built with Laravel and Vue 3 with two user roles: admin and customer.\n- Interactive seat grid with real-time availability checking\n- Three-status workflow of pending, approved, and declined with payment receipt upload\n- Laravel Reverb WebSocket broadcasting for live status updates\n- Admin analytics dashboard with ApexCharts...',
-        demoUrl: 'https://bus-booking-system-vy33.onrender.com/',
-        images: [
-            'https://i.imgur.com/ITLaKBG.png',
-            'https://i.imgur.com/mdZgHS7.png',
-            'https://i.imgur.com/SdEZmlS.jpg',
-            'https://i.imgur.com/AHUcZvx.jpg',
-            'https://i.imgur.com/WndLUEE.jpg',
-            'https://i.imgur.com/8LUYreL.jpg',
-        ],
-        thumbnailImages: [
-            'https://i.imgur.com/ITLaKBGl.jpg',
-            'https://i.imgur.com/mdZgHS7l.jpg',
-            'https://i.imgur.com/SdEZmlSl.jpg',
-            'https://i.imgur.com/AHUcZvxl.jpg',
-            'https://i.imgur.com/WndLUEEl.jpg',
-            'https://i.imgur.com/8LUYreLl.jpg',
-        ],
-    },
-    {
-        id: '03',
         category: 'personal',
-        techLabel: 'Personal',
-        techStack: 'C# & XAML',
-        title: 'Fluence',
-        description:
-            'Finance and expense tracking app for Windows Phone 8.1 featuring summary pages, transaction logs, wallet management, insights, and reports. Take control of your spending habits with Fluence, a personal finance manager. Track daily spending, manage custom categories, and visualize your habit with intuitive, powerful reports. Monitor your budget at a glance with Live Tiles',
-        demoUrl: 'https://store.live.net.co/app/457',
-        images: [
-            'https://i.imgur.com/2VTuoX9.png',
-            'https://i.imgur.com/XzQfzl6.png',
-            'https://i.imgur.com/PhgAJ3w.png',
-            'https://i.imgur.com/kD9tM4m.png',
-            'https://i.imgur.com/HIXCoPT.png',
-        ],
-        thumbnailImages: [
-            'https://i.imgur.com/2VTuoX9l.jpg',
-            'https://i.imgur.com/XzQfzl6l.jpg',
-            'https://i.imgur.com/PhgAJ3wl.jpg',
-            'https://i.imgur.com/kD9tM4ml.jpg',
-            'https://i.imgur.com/HIXCoPTl.jpg',
-        ],
-    },
-    {
-        id: '04',
-        category: 'systems',
-        techLabel: 'System',
-        techStack: 'PHP, jQuery & JavaScript',
-        title: 'DepEd Computerization Program',
-        description:
-            'Asset management system built during internship at SDO Kabankalan City for the DepEd Computerization Program. Custom Laravel-inspired PHP framework with routing, middleware, form requests, facades, and a simple ORM.',
-        demoUrl: 'https://dcp-dms.rf.gd/',
-        images: [
-            'https://i.imgur.com/0MPeJuN.png',
-            'https://i.imgur.com/Sc5XV3z.png',
-            'https://i.imgur.com/quw4qFJ.png',
-            'https://i.imgur.com/t32gLCW.png',
-        ],
-        thumbnailImages: [
-            'https://i.imgur.com/0MPeJuNl.jpg',
-            'https://i.imgur.com/Sc5XV3zl.jpg',
-            'https://i.imgur.com/quw4qFJl.jpg',
-            'https://i.imgur.com/t32gLCWl.jpg',
-        ],
-    },
-    {
-        id: '05',
-        category: 'personal',
-        techLabel: 'System',
         techStack: 'Laravel, Inertia & MySQL',
         title: 'Reddit Like',
+        pivotTitle: 'reddit',
         description:
-            'Community-driven discussion platform built with Laravel, featuring threaded comments with nested replies, upvote/downvote mechanics for both posts and comments, and group-based community organization.\n- Users can create and join topic-specific groups, share posts with photo attachments, and engage in moderated discussions with built-in profanity and spam content filtering\n- Personal notes with color-coding and photo support\n- Interactive pixel art canvas with activity logging\n- User authentication with two-factor security, admin post pinning, popular/trending feeds with caching, and user activity leaderboards\n- Vue.js SPA frontend powered by Inertia.js',
-        shortDescription:
-            'Community-driven discussion platform built with Laravel, featuring threaded comments with nested replies, upvote/downvote mechanics, and group-based community organization...',
+            'Community-driven discussion platform built with Laravel, featuring threaded comments with nested replies, upvote/downvote mechanics for both posts and comments, and group-based community organization.\n\nGroups give every discussion a home, and nested threaded replies plus voting on posts and comments keep the most useful contributions visible. Around the feed, the platform adds color-coded personal notes, a shared pixel art canvas, cached popular and trending views, and activity leaderboards, all served through an Inertia-powered Vue SPA.',
         demoUrl: 'https://dodgerblue-stingray-883983.hostingersite.com/',
         images: [
             'https://i.imgur.com/In9uxk5.png',
@@ -175,100 +97,87 @@ const projectsRaw: ProjectInput[] = [
         ],
     },
     {
-        id: '06',
-        category: 'systems',
-        techLabel: 'System',
-        techStack: 'Laravel, Inertia, Vue & MySQL',
-        title: 'Car Test Queuing System',
-        description:
-            'Queue management system built with Laravel 12 and Vue 3.5 for vehicle testing centers.\n- Staff create queue entries with customer details and assigned cars, with auto-generated queue codes cycling daily per car using DB transactions and row locking\n- Queue statuses follow a workflow of Pending, InService, Completed, Cancelled, Skipped, and NoShow, with auto-advance logic promoting the next pending entry when the current one finishes\n- Dedicated public display screen shows live queue codes for up to 6 brands with carousel rotation, powered by Laravel Reverb WebSockets\n- Brand and car management with image uploads, a review system for completed entries, admin and staff roles with policy-based authorization, and a dashboard with queue and overall statistics\n- Vue 3 frontend with dark mode and responsive layouts',
-        shortDescription:
-            'Queue management system built with Laravel 12 and Vue 3.5 for vehicle testing centers.\n- Auto-generated queue codes with DB transactions and row locking\n- Pending/InService/Completed/Cancelled/Skipped/NoShow workflow with auto-advance\n- Public display screen with live queue codes and carousel rotation\n- Brand and car management with image uploads and review system...',
-        demoUrl: 'https://car-testing-queuing-system.onrender.com/',
-        images: [
-            'https://i.imgur.com/8m6dmGE.png',
-            'https://i.imgur.com/qiI5x5C.png',
-            'https://i.imgur.com/vqSkINf.png',
-            'https://i.imgur.com/VZO1khz.jpg',
-        ],
-        thumbnailImages: [
-            'https://i.imgur.com/8m6dmGEl.jpg',
-            'https://i.imgur.com/qiI5x5Cl.jpg',
-            'https://i.imgur.com/vqSkINfl.jpg',
-            'https://i.imgur.com/VZO1khzl.jpg',
-        ],
-    },
-    {
-        id: '07',
-        category: 'systems',
-        techLabel: 'System',
-        techStack: 'Laravel, Livewire & Tailwind',
-        title: 'Queuing System',
-        description:
-            "Real-time browser-based queuing system built for a financial services firm with a fixed set of 3 services and 2 windows each.\n- Admin and manager roles can edit service names, window labels, and manage staff accounts\n- Real-time queue updates via WebSocket broadcasting keep display boards synchronized across branches\n- Database-level locking and transactions ensure no race conditions during queue operations\n- Built as a private contract with a streamlined, domain-specific workflow tailored to the firm's operational needs",
-        shortDescription:
-            'Real-time browser-based queuing system built for a financial services firm with 3 services and 2 windows each.\n- Admin and manager roles for service, window, and staff management\n- WebSocket broadcasting for synchronized display boards\n- Database-level locking and transactions for race condition prevention...',
-        demoUrl: '',
-        images: ['https://i.imgur.com/jRoRUkY.png', 'https://i.imgur.com/vG16jPx.png'],
-        thumbnailImages: ['https://i.imgur.com/jRoRUkYl.jpg', 'https://i.imgur.com/vG16jPxl.jpg'],
-    },
-    {
-        id: '12',
+        id: '03',
         category: 'personal',
-        techLabel: 'Personal',
-        techStack: 'C# & XAML',
-        title: 'Bookmark Manager',
-        description:
-            'Simple bookmark manager app for Windows Phone 8.1. Bookmark Manager lets you save, organize, and open your favorite websites right from your Windows Phone. Browse bookmarks in a clean pivot layout, sort them into custom categories, and search across titles, URLs, and snippets. Add new links with a single tap, the app automatically fetches the page title, preview image, and description. Long-press any bookmark to edit, delete, or select multiple items to batch-categorize. With persistent local storage and a polished phone-native interface, it is the simplest way to keep your bookmarks organized on the go.',
-        demoUrl: 'https://store.live.net.co/app/696',
-        images: [
-            'https://i.imgur.com/pwGE7dx.png',
-            'https://i.imgur.com/lKT6mOM.png',
-            'https://i.imgur.com/Ry89nZt.png',
-            'https://i.imgur.com/0rW6eoB.png',
-            'https://i.imgur.com/zYBGIl7.png',
-        ],
-        thumbnailImages: [
-            'https://i.imgur.com/pwGE7dxl.jpg',
-            'https://i.imgur.com/lKT6mOMl.jpg',
-            'https://i.imgur.com/Ry89nZtl.jpg',
-            'https://i.imgur.com/0rW6eoBl.jpg',
-            'https://i.imgur.com/zYBGIl7l.jpg',
-        ],
-    },
-    {
-        id: '08',
-        category: 'personal',
-        techLabel: 'Interactive',
-        techStack: 'Vue, JavaScript, Inertia & MySQL',
-        title: 'Read the Source',
-        description:
-            'An investigative puzzle game that tests your knowledge of browser internals, DevTools, and web architecture. Inspect the DOM, read source code, and execute JavaScript to solve puzzles hidden in plain sight.',
-        demoUrl: 'https://read-the-source.onrender.com/',
-        images: ['https://i.imgur.com/U21DBqY.png', 'https://i.imgur.com/rSvhaGn.png'],
-        thumbnailImages: ['https://i.imgur.com/U21DBqY.jpg', 'https://i.imgur.com/rSvhaGnl.jpg'],
-    },
-    {
-        id: '09',
-        category: 'personal',
-        techLabel: 'Personal',
         techStack: 'React & Tailwind CSS',
         title: 'Dashboard Mockup',
-        description: 'Admin dashboard mockup. Data viz widgets, stat cards, clean modular layout.',
+        pivotTitle: 'dashboard',
+        description:
+            'Admin dashboard mockup. Data viz widgets, stat cards, clean modular layout.\n\nThe layout leans on a modular grid of stat cards and data visualization widgets, keeping the hierarchy clean and the sections easy to rearrange.',
         demoUrl: '',
         images: ['https://i.imgur.com/Mgumjsh.png'],
         thumbnailImages: ['https://i.imgur.com/Mgumjshl.jpg'],
     },
     {
-        id: '10',
+        id: '04',
+        category: 'systems',
+        techStack: 'Laravel, Inertia & MySQL',
+        title: 'Bus Booking System',
+        pivotTitle: 'bus',
+        description:
+            'Bus booking platform built with Laravel and Vue 3 with two user roles: admin and customer.\n\nBookings move through a three-stage lifecycle of pending, approved, or declined, with receipt uploads and queued email notifications keeping customers informed at every step. Underneath, a repository and service layer keeps the code organized, cached schedules keep listings fast, and Reverb pushes dashboard updates without a refresh.',
+        demoUrl: 'https://bus-booking-system-vy33.onrender.com/',
+        images: [
+            'https://i.imgur.com/ITLaKBG.png',
+            'https://i.imgur.com/mdZgHS7.png',
+            'https://i.imgur.com/SdEZmlS.jpg',
+            'https://i.imgur.com/AHUcZvx.jpg',
+            'https://i.imgur.com/WndLUEE.jpg',
+            'https://i.imgur.com/8LUYreL.jpg',
+        ],
+        thumbnailImages: [
+            'https://i.imgur.com/ITLaKBGl.jpg',
+            'https://i.imgur.com/mdZgHS7l.jpg',
+            'https://i.imgur.com/SdEZmlSl.jpg',
+            'https://i.imgur.com/AHUcZvxl.jpg',
+            'https://i.imgur.com/WndLUEEl.jpg',
+            'https://i.imgur.com/8LUYreLl.jpg',
+        ],
+    },
+    {
+        id: '05',
+        category: 'systems',
+        techStack: 'Laravel, Livewire & Tailwind',
+        title: 'Queuing System',
+        pivotTitle: 'queuing',
+        description:
+            'Real-time browser-based queuing system built for a financial services firm with a fixed set of 3 services and 2 windows each.\n\nThe scope was deliberately narrow with three services and two windows, so the interface stays focused on what the staff actually do. Admins and managers maintain service names, window labels, and staff accounts, while database-level locking and transactions keep every display board in agreement.',
+        demoUrl: '',
+        images: ['https://i.imgur.com/jRoRUkY.png', 'https://i.imgur.com/vG16jPx.png'],
+        thumbnailImages: ['https://i.imgur.com/jRoRUkYl.jpg', 'https://i.imgur.com/vG16jPxl.jpg'],
+    },
+    {
+        id: '06',
         category: 'personal',
-        techLabel: 'Personal',
+        techStack: 'C# & XAML',
+        title: 'Fluence',
+        pivotTitle: 'fluence',
+        description:
+            'Finance and expense tracking app for Windows Phone 8.1 featuring summary pages, transaction logs, wallet management, insights, and reports. Take control of your spending habits with Fluence, a personal finance manager. Track daily spending, manage custom categories, and visualize your habit with intuitive, powerful reports. Monitor your budget at a glance with Live Tiles\n\nBuilt as a native Windows Phone 8.1 app, Fluence keeps the daily numbers close at hand and the longer view of categories, insights, and reports a swipe away.',
+        demoUrl: 'https://store.live.net.co/app/457',
+        images: [
+            'https://i.imgur.com/2VTuoX9.png',
+            'https://i.imgur.com/XzQfzl6.png',
+            'https://i.imgur.com/PhgAJ3w.png',
+            'https://i.imgur.com/kD9tM4m.png',
+            'https://i.imgur.com/HIXCoPT.png',
+        ],
+        thumbnailImages: [
+            'https://i.imgur.com/2VTuoX9l.jpg',
+            'https://i.imgur.com/XzQfzl6l.jpg',
+            'https://i.imgur.com/PhgAJ3wl.jpg',
+            'https://i.imgur.com/kD9tM4ml.jpg',
+            'https://i.imgur.com/HIXCoPTl.jpg',
+        ],
+    },
+    {
+        id: '07',
+        category: 'personal',
         techStack: 'Vue 3, TypeScript & Tailwind',
         title: 'Windows 8.1 Start Screen',
+        pivotTitle: 'win8',
         description:
-            'Windows tribute site built with Vue 3, TypeScript, Vite, Pinia, and Tailwind CSS v4.\n- CSS-delegated live tile animations driven by a single global pulse interval for minimal CPU overhead, with randomized flip, fade, and slide transitions\n- RSS feed integration injects live news into tiles with client-side caching and stale fallback\n- Guestbook backed by a separate Laravel API with DOMPurify XSS protection and honeypot spam prevention\n- Virtual pet tree with day/night cycle, weather simulation, and offline-aware growth mechanics across 12 stages\n- Windows Phone mobile layout with edge-swipe navigation, long-press edit mode, and distinct per-device tile coordinates\n- Persistent drag-and-resize grid via GridStack with localStorage persistence, wallpaper customization with average-color extraction, and parallax background with horizontal-scroll hijack\n- Composable-based architecture with strict TypeScript, lazy-loaded routes for code-splitting, and Vitest testing setup',
-        shortDescription:
-            'Windows tribute site built with Vue 3, TypeScript, Vite, Pinia, and Tailwind CSS v4.\n- CSS-delegated live tile animations with single global pulse interval\n- RSS feed integration with client-side caching and stale fallback\n- Guestbook with Laravel API, DOMPurify XSS protection, and honeypot\n- Virtual pet tree with day/night cycle, weather, and offline-aware growth...',
+            'Windows tribute site built with Vue 3, TypeScript, Vite, Pinia, and Tailwind CSS v4.\n\nMotion is delegated almost entirely to CSS: one global pulse interval drives randomized flip, fade, and slide transitions across the tiles, keeping CPU use low. Around that core sit an RSS-fed news grid, a Laravel-backed guestbook, a virtual pet tree that grows through twelve stages with day and night weather cycles, and a drag-and-resize layout that remembers itself.',
         demoUrl: 'https://repulse.nekoweb.org/',
         images: [
             'https://i.imgur.com/WChuQHc.png',
@@ -290,15 +199,94 @@ const projectsRaw: ProjectInput[] = [
         ],
     },
     {
-        id: '11',
+        id: '08',
+        category: 'personal',
+        techStack: 'C# & XAML',
+        title: 'Bookmark Manager',
+        pivotTitle: 'bookmarks',
+        description:
+            'Simple bookmark manager app for Windows Phone 8.1. Bookmark Manager lets you save, organize, and open your favorite websites right from your Windows Phone. Browse bookmarks in a clean pivot layout, sort them into custom categories, and search across titles, URLs, and snippets. Add new links with a single tap, the app automatically fetches the page title, preview image, and description. Long-press any bookmark to edit, delete, or select multiple items to batch-categorize. With persistent local storage and a polished phone-native interface, it is the simplest way to keep your bookmarks organized on the go.\n\nCategories, search, and multi-select keep a growing collection tidy, while each new link arrives with its title, preview image, and description already filled in.',
+        demoUrl: 'https://store.live.net.co/app/696',
+        images: [
+            'https://i.imgur.com/pwGE7dx.png',
+            'https://i.imgur.com/lKT6mOM.png',
+            'https://i.imgur.com/Ry89nZt.png',
+            'https://i.imgur.com/0rW6eoB.png',
+            'https://i.imgur.com/zYBGIl7.png',
+        ],
+        thumbnailImages: [
+            'https://i.imgur.com/pwGE7dxl.jpg',
+            'https://i.imgur.com/lKT6mOMl.jpg',
+            'https://i.imgur.com/Ry89nZtl.jpg',
+            'https://i.imgur.com/0rW6eoBl.jpg',
+            'https://i.imgur.com/zYBGIl7l.jpg',
+        ],
+    },
+    {
+        id: '09',
         category: 'systems',
-        techLabel: 'System',
+        techStack: 'PHP, jQuery & JavaScript',
+        title: 'DepEd Computerization Program',
+        pivotTitle: 'dcp-dms',
+        description:
+            'Asset management system built during internship at SDO Kabankalan City for the DepEd Computerization Program. Custom Laravel-inspired PHP framework with routing, middleware, form requests, facades, and a simple ORM.\n\nRouting, middleware, form requests, facades, and a simple ORM give the asset management workflow the shape of a modern PHP stack without the weight of pulling in a full framework.',
+        demoUrl: 'https://dcp-dms.rf.gd/',
+        images: [
+            'https://i.imgur.com/0MPeJuN.png',
+            'https://i.imgur.com/Sc5XV3z.png',
+            'https://i.imgur.com/quw4qFJ.png',
+            'https://i.imgur.com/t32gLCW.png',
+        ],
+        thumbnailImages: [
+            'https://i.imgur.com/0MPeJuNl.jpg',
+            'https://i.imgur.com/Sc5XV3zl.jpg',
+            'https://i.imgur.com/quw4qFJl.jpg',
+            'https://i.imgur.com/t32gLCWl.jpg',
+        ],
+    },
+
+    {
+        id: '10',
+        category: 'systems',
+        techStack: 'Laravel, Inertia, Vue & MySQL',
+        title: 'Car Test Queuing System',
+        pivotTitle: 'car-test',
+        description:
+            'Queue management system built with Laravel 12 and Vue 3.5 for vehicle testing centers.\n\nEvery car keeps its own daily queue code, issued inside database transactions with row locking so two staff members can never claim the same slot. Entries move through pending, in-service, completed, cancelled, skipped, and no-show states with automatic advancement, while the public screen rotates live codes for up to six brands.',
+        demoUrl: 'https://car-testing-queuing-system.onrender.com/',
+        images: [
+            'https://i.imgur.com/8m6dmGE.png',
+            'https://i.imgur.com/qiI5x5C.png',
+            'https://i.imgur.com/vqSkINf.png',
+            'https://i.imgur.com/VZO1khz.jpg',
+        ],
+        thumbnailImages: [
+            'https://i.imgur.com/8m6dmGEl.jpg',
+            'https://i.imgur.com/qiI5x5Cl.jpg',
+            'https://i.imgur.com/vqSkINfl.jpg',
+            'https://i.imgur.com/VZO1khzl.jpg',
+        ],
+    },
+    {
+        id: '11',
+        category: 'personal',
+        techStack: 'Vue, JavaScript, Inertia & MySQL',
+        title: 'Read the Source',
+        pivotTitle: 'source',
+        description:
+            'An investigative puzzle game that tests your knowledge of browser internals, DevTools, and web architecture. Inspect the DOM, read source code, and execute JavaScript to solve puzzles hidden in plain sight.\n\nEvery puzzle lives inside the page it belongs to, so solving one means inspecting the DOM, reading the scripts that ship with the app, or running a snippet of JavaScript in the console.',
+        demoUrl: 'https://read-the-source.onrender.com/',
+        images: ['https://i.imgur.com/U21DBqY.png', 'https://i.imgur.com/rSvhaGn.png'],
+        thumbnailImages: ['https://i.imgur.com/U21DBqY.jpg', 'https://i.imgur.com/rSvhaGnl.jpg'],
+    },
+    {
+        id: '12',
+        category: 'systems',
         techStack: 'Laravel, Inertia & MySQL',
         title: 'Canteen Ordering System',
+        pivotTitle: 'canteen',
         description:
-            'Digital canteen ordering platform with role-based access for admin, customer, and staff accounts.\n- Customers browse products by category, manage a persistent shopping cart, place orders with special instructions, and pay via receipt upload or over-the-counter payment while tracking status from pending to complete\n- Staff work through the order queue and push status updates as orders are prepared and ready\n- Admins manage products with images, stock levels, and availability toggles, plus companies and categories, backed by a metrics dashboard\n- Product reviews and ratings, email verification, two-factor authentication, browser session logout, and account self-deletion\n- Policy-based authorization, repository and service layers, cached listings and statistics, and Inertia.js SPA frontend built on Laravel Jetstream',
-        shortDescription:
-            'Digital canteen ordering platform with role-based access for admin, customer, and staff accounts.\n- Customer browsing with persistent cart, special instructions, and receipt upload\n- Staff order queue with status updates\n- Admin product, company, and category management with metrics dashboard\n- Reviews, ratings, 2FA, and policy-based authorization...',
+            'Digital canteen ordering platform with role-based access for admin, customer, and staff accounts.\n\nThe customer flow stays familiar: browse by category, build a persistent cart, order with special instructions, then pay by receipt upload or over the counter. Behind it, policy-based authorization, repository and service layers, cached listings and statistics, and a Jetstream-based Inertia SPA keep the platform maintainable.',
         demoUrl: 'https://canteen-order-system-mahu.onrender.com/',
         images: [
             'https://i.imgur.com/iDvqk6w.png',
@@ -320,15 +308,39 @@ const projectsRaw: ProjectInput[] = [
         ],
     },
     {
+        id: '13',
+        category: 'personal',
+        techStack: 'C# & XAML',
+        title: 'LiveRSS',
+        pivotTitle: 'rss',
+        description:
+            'RSS feed reader app for Windows Phone 8.1. LiveRSS is a simple, fast RSS reader for Windows 8.1. Follow your favorite news sources, browse headlines in card or compact views, read full articles with images, and stay up to date with background refresh and Live Tile updates.\n\nHeadlines can be browsed as cards or in a compact list, full articles open with their images, and background refresh keeps the Live Tile up to date.',
+        demoUrl: 'https://store.live.net.co/app/963',
+        images: [
+            'https://i.imgur.com/Z3z1O7o.png',
+            'https://i.imgur.com/sOaKhgY.png',
+            'https://i.imgur.com/3CvLp1E.png',
+            'https://i.imgur.com/n4yXB9P.png',
+            'https://i.imgur.com/mHBIalh.png',
+            'https://i.imgur.com/ddtDWZE.png',
+        ],
+        thumbnailImages: [
+            'https://i.imgur.com/Z3z1O7ol.jpg',
+            'https://i.imgur.com/sOaKhgYl.jpg',
+            'https://i.imgur.com/3CvLp1El.jpg',
+            'https://i.imgur.com/n4yXB9Pl.jpg',
+            'https://i.imgur.com/mHBIalhl.jpg',
+            'https://i.imgur.com/ddtDWZEl.jpg',
+        ],
+    },
+    {
         id: '14',
         category: 'systems',
-        techLabel: 'System',
         techStack: 'React 19, Zustand & Tailwind',
         title: 'Water Refilling Station',
+        pivotTitle: 'water',
         description:
-            'Full-stack React + Vite management app for water refilling station operators.\n- POS sales with order/delivery tracking and a Kanban fulfillment board\n- Customer dual-asset ledgers for bottle debt and cash balance\n- Meter-based volume auditing and BOM-driven inventory\n- Animated Recharts analytics dashboard with four-tab reporting\n- Status workflow rules for walk-in vs. delivery orders, store settings, and demo authentication',
-        shortDescription:
-            'Full-stack React management app for water refilling station operators.\n- POS sales with order/delivery tracking and Kanban fulfillment\n- Customer dual-asset ledgers for bottle debt and cash balance\n- Meter-based volume auditing and BOM-driven inventory\n- Recharts analytics dashboard with four-tab reporting...',
+            'Full-stack React + Vite management app for water refilling station operators.\n\nPoint-of-sale and delivery tracking sit next to a Kanban fulfillment board, so walk-in and delivery orders each follow their own status rules. Accounts carry dual ledgers for bottle debt and cash balance, inventory is driven by a bill of materials, and a four-tab Recharts dashboard turns meter readings into volume audits.',
         demoUrl: 'https://water-refill-ui.onrender.com/',
         images: [
             'https://i.imgur.com/tMNNqqw.png',
@@ -352,41 +364,13 @@ const projectsRaw: ProjectInput[] = [
         ],
     },
     {
-        id: '13',
-        category: 'personal',
-        techLabel: 'Personal',
-        techStack: 'C# & XAML',
-        title: 'LiveRSS',
-        description:
-            'RSS feed reader app for Windows Phone 8.1. LiveRSS is a simple, fast RSS reader for Windows 8.1. Follow your favorite news sources, browse headlines in card or compact views, read full articles with images, and stay up to date with background refresh and Live Tile updates.',
-        demoUrl: 'https://store.live.net.co/app/963',
-        images: [
-            'https://i.imgur.com/Z3z1O7o.png',
-            'https://i.imgur.com/sOaKhgY.png',
-            'https://i.imgur.com/3CvLp1E.png',
-            'https://i.imgur.com/n4yXB9P.png',
-            'https://i.imgur.com/mHBIalh.png',
-            'https://i.imgur.com/ddtDWZE.png',
-        ],
-        thumbnailImages: [
-            'https://i.imgur.com/Z3z1O7ol.jpg',
-            'https://i.imgur.com/sOaKhgYl.jpg',
-            'https://i.imgur.com/3CvLp1El.jpg',
-            'https://i.imgur.com/n4yXB9Pl.jpg',
-            'https://i.imgur.com/mHBIalhl.jpg',
-            'https://i.imgur.com/ddtDWZEl.jpg',
-        ],
-    },
-    {
         id: '15',
         category: 'personal',
-        techLabel: 'Personal',
         techStack: 'C# & XAML, Spring Boot',
         title: 'Wikifeed',
+        pivotTitle: 'wiki',
         description:
-            'Wikipedia feed reader for Windows Phone 8.1 backed by a Spring Boot API. Browse a rotating feed of Wikipedia articles in your preferred language, filter by category tags, like articles to personalize your feed, and read full articles with extracts and thumbnails.\n- Windows Phone 8.1 WinRT app (C# & XAML) with localized resources in 10 languages, Live Tile support, and app bar commands\n- Chunked infinite scrolling with session-based dedupe, personalized vs. random feed modes, article text prefetching, and retry/backoff for unreliable networks\n- Spring Boot REST API wrapping the Wikipedia API with feed, article, and per-session scroll endpoints\n- Rate limiting, response caching, circuit breaking, and non-repeating session scroll queues\n- Multi-language article support with language fallback',
-        shortDescription:
-            'Wikipedia feed reader for Windows Phone 8.1 (C# & XAML) backed by a Spring Boot API. Rotating article feed with category filtering, personalized likes, chunked scrolling, and full article reading.',
+            'Wikipedia feed reader for Windows Phone 8.1 backed by a Spring Boot API. Browse a rotating feed of Wikipedia articles in your preferred language, filter by category tags, like articles to personalize your feed, and read full articles with extracts and thumbnails.\n\nArticles arrive in chunks with session-based deduplication, so scrolling never repeats a story, and the API keeps a non-repeating scroll queue for every session. The Spring Boot layer wraps the Wikipedia API with rate limiting, response caching, and circuit breaking, while the app ships localized resources in ten languages, Live Tiles, and retry with backoff for unreliable networks.',
         demoUrl: 'https://store.live.net.co/app/1032',
         images: [
             'https://i.imgur.com/xnyussD.png',
@@ -404,5 +388,4 @@ const projectsRaw: ProjectInput[] = [
 export const projects = projectsRaw.map((p) => ({
     ...p,
     descriptionHtml: projectDescriptions[p.id] ?? '',
-    shortDescriptionHtml: projectShortDescriptions[p.id],
 }))

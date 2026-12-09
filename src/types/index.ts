@@ -17,19 +17,17 @@ export type ProjectCategory = 'all' | 'systems' | 'personal'
 export interface Project {
     id: string
     category: ProjectCategory
-    techLabel: string
     techStack: string
     title: string
+    pivotTitle: string
     description: string
     descriptionHtml: string
-    shortDescription?: string
-    shortDescriptionHtml?: string
     demoUrl: string
     images: string[]
     thumbnailImages: string[]
 }
 
-export type ProjectInput = Omit<Project, 'descriptionHtml' | 'shortDescriptionHtml'>
+export type ProjectInput = Omit<Project, 'descriptionHtml'>
 
 export interface ToastState {
     visible: boolean

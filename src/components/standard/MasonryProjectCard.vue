@@ -1,12 +1,9 @@
 <script setup lang="ts">
-import ProjectDescription from '@/components/shared/ProjectDescription.vue'
-
-const props = defineProps<{
+defineProps<{
     id: string
-    techLabel: string
     techStack: string
     title: string
-    descriptionHtml: string
+    description: string
     demoUrl?: string
     thumbnailImages: string[]
 }>()
@@ -37,21 +34,16 @@ defineEmits<{
             />
         </div>
         <div class="p-6 flex flex-col flex-grow">
-            <div
-                class="flex items-center space-x-2 text-xs font-mono font-semibold uppercase tracking-wider text-brand-600 mb-2"
-            >
-                <span>{{ techLabel }}</span>
-            </div>
             <h3
                 class="text-xl font-bold text-zinc-900 dark:text-white mb-2 group-hover:text-brand-600 dark:group-hover:text-brand-100 transition-colors"
             >
                 {{ title }}
             </h3>
-            <ProjectDescription
-                :html="props.descriptionHtml"
-                compact
-                class="text-sm text-zinc-500 dark:text-zinc-400 font-light leading-relaxed flex-grow prose prose-sm prose-zinc dark:prose-invert max-w-none"
-            />
+            <p
+                class="whitespace-pre-line text-sm text-zinc-500 dark:text-zinc-400 font-light leading-relaxed flex-grow"
+            >
+                {{ description }}
+            </p>
             <div
                 class="flex items-center justify-between pt-4 border-t border-zinc-100 dark:border-zinc-900 mt-6 text-xs text-zinc-600 dark:text-zinc-400 font-semibold"
             >

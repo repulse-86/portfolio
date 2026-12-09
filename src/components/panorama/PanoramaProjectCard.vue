@@ -75,12 +75,6 @@ onUnmounted(() => {
                     aria-hidden="true"
                 />
 
-                <span
-                    class="absolute top-1.5 right-1.5 rounded-md border border-white/10 bg-black/55 px-1 py-0.5 font-mono text-[8px] font-semibold tracking-wide text-white/90 uppercase backdrop-blur-sm sm:top-3 sm:right-3 sm:px-2 sm:py-1 sm:text-[10px] sm:tracking-wider"
-                >
-                    {{ project.techLabel }}
-                </span>
-
                 <div class="absolute inset-x-0 bottom-0 p-2.5 sm:p-4">
                     <h3
                         class="text-xs leading-tight font-bold text-white drop-shadow-md sm:text-base"
