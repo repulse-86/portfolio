@@ -3,11 +3,12 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import type { Project, ProjectCategory } from '@/types'
 import MasonryProjectCard from '@/components/standard/MasonryProjectCard.vue'
 import PivotProjectCard from '@/components/standard/PivotProjectCard.vue'
-import ProjectDetailDialog from '@/components/standard/ProjectDetailDialog.vue'
+import ProjectDetail from '@/components/panorama/ProjectDetail.vue'
 import ProjectGallery from '@/components/shared/ProjectGallery.vue'
-import CategoryFilter from '@/components/standard/CategoryFilter.vue'
 import PivotCarousel from '@/components/shared/PivotCarousel.vue'
+import CategoryFilter from '@/components/standard/CategoryFilter.vue'
 import { useMediaQuery } from '@/composables/useMediaQuery'
+import { useTurnstileAnimation } from '@/composables/useTurnstileAnimation'
 import Masonry from 'masonry-layout'
 
 const props = defineProps<{
@@ -22,6 +23,13 @@ const emit = defineEmits<{
 
 const selectedProject = ref<Project | null>(null)
 const galleryOpen = ref(false)
+const sectionEl = ref<HTMLElement | null>(null)
+const detailRef = ref<InstanceType<typeof ProjectDetail> | null>(null)
+
+const { turn } = useTurnstileAnimation()
+
+const getSectionItems = (): HTMLElement[] => (sectionEl.value ? [sectionEl.value] : [])
+const getDetailItems = (): HTMLElement[] => detailRef.value?.getTurnstileItems() ?? []
 
 const visibleProjects = computed(() => props.projects.slice(0, 6))
 const projectKey = (project: Project) => project.id
@@ -95,19 +103,36 @@ onBeforeUnmount(() => {
     window.removeEventListener('load', layoutProjects)
     window.removeEventListener('resize', handleWindowResize)
     destroyMasonry()
+    document.body.style.overflow = ''
 })
 
-const openProject = (project: Project) => {
-    selectedProject.value = project
-}
+const openProject = (project: Project) =>
+    turn({
+        direction: 'forward',
+        getOutgoing: getSectionItems,
+        getIncoming: getDetailItems,
+        swap: () => {
+            selectedProject.value = project
+        },
+    })
 
-const closeModal = () => {
-    selectedProject.value = null
-}
+const closeModal = () =>
+    turn({
+        direction: 'backward',
+        getOutgoing: getDetailItems,
+        getIncoming: getSectionItems,
+        swap: () => {
+            selectedProject.value = null
+        },
+    })
+
+watch(selectedProject, (project) => {
+    document.body.style.overflow = project ? 'hidden' : ''
+})
 </script>
 
 <template>
-    <section id="projects" class="scroll-mt-24 sm:space-y-12">
+    <section id="projects" ref="sectionEl" class="scroll-mt-24 sm:space-y-12">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-4">
             <div class="space-y-4">
                 <span class="text-xs uppercase font-bold tracking-widest text-brand-600"
@@ -169,11 +194,17 @@ const closeModal = () => {
             </button>
         </div>
 
-        <ProjectDetailDialog
-            v-if="selectedProject"
-            :project="selectedProject"
-            @close="closeModal"
-        />
+        <Teleport to="body">
+            <div v-if="selectedProject" class="fixed inset-0 z-50 overflow-hidden">
+                <ProjectDetail
+                    ref="detailRef"
+                    key="detail"
+                    :project="selectedProject"
+                    @back="closeModal"
+                />
+            </div>
+        </Teleport>
+
         <ProjectGallery :projects="allProjects" :open="galleryOpen" @close="galleryOpen = false" />
     </section>
 </template>
