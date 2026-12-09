@@ -7,6 +7,7 @@ import ExperiencePanel from './ExperiencePanel.vue'
 import ContactPanel from './ContactPanel.vue'
 import FooterPanel from './FooterPanel.vue'
 import ProjectDetail from './ProjectDetail.vue'
+import ProjectGallery from '@/components/shared/ProjectGallery.vue'
 import ScrollHint from './ScrollHint.vue'
 import { useTurnstileAnimation } from '@/composables/useTurnstileAnimation'
 import { useWheelPager } from '@/composables/useWheelPager'
@@ -30,6 +31,7 @@ const track = ref<HTMLElement | null>(null)
 const detailRef = ref<InstanceType<typeof ProjectDetail> | null>(null)
 const currentStep = ref(0)
 const selectedProject = ref<Project | null>(null)
+const galleryOpen = ref(false)
 
 const { isAnimating: isTurning, turn } = useTurnstileAnimation()
 
@@ -216,6 +218,7 @@ defineExpose({ scrollToSection, scrollToStep: goToStep })
                     :reveal-start="SECTION_BASE_MS + SECTION_STAGGER_MS"
                     @select="openProject"
                     @page-count="projectPageCount = $event"
+                    @view-all="galleryOpen = true"
                 />
 
                 <section
@@ -272,7 +275,7 @@ defineExpose({ scrollToSection, scrollToStep: goToStep })
             </div>
         </main>
 
-        <ScrollHint v-if="!selectedProject" />
+        <ScrollHint v-if="!selectedProject && !galleryOpen" />
 
         <ProjectDetail
             v-if="selectedProject"
@@ -280,6 +283,12 @@ defineExpose({ scrollToSection, scrollToStep: goToStep })
             key="detail"
             :project="selectedProject"
             @back="closeProject"
+        />
+
+        <ProjectGallery
+            :projects="props.projects"
+            :open="galleryOpen"
+            @close="galleryOpen = false"
         />
     </div>
 </template>

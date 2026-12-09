@@ -86,6 +86,7 @@ const handleSectionClick = (section: PanoramaSection) => {
                 <ExperienceSection :experience="experience" />
                 <ProjectsSection
                     :projects="filteredProjects"
+                    :all-projects="projects"
                     :active-filter="activeFilter"
                     @filter="handleFilter"
                 />

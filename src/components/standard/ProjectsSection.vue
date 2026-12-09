@@ -4,6 +4,7 @@ import type { Project, ProjectCategory } from '@/types'
 import MasonryProjectCard from '@/components/standard/MasonryProjectCard.vue'
 import PivotProjectCard from '@/components/standard/PivotProjectCard.vue'
 import ProjectDetailDialog from '@/components/standard/ProjectDetailDialog.vue'
+import ProjectGallery from '@/components/shared/ProjectGallery.vue'
 import CategoryFilter from '@/components/standard/CategoryFilter.vue'
 import PivotCarousel from '@/components/shared/PivotCarousel.vue'
 import { useMediaQuery } from '@/composables/useMediaQuery'
@@ -11,6 +12,7 @@ import Masonry from 'masonry-layout'
 
 const props = defineProps<{
     projects: Project[]
+    allProjects: Project[]
     activeFilter: ProjectCategory
 }>()
 
@@ -19,6 +21,7 @@ const emit = defineEmits<{
 }>()
 
 const selectedProject = ref<Project | null>(null)
+const galleryOpen = ref(false)
 
 const visibleProjects = computed(() => props.projects.slice(0, 6))
 const projectKey = (project: Project) => project.id
@@ -152,11 +155,26 @@ const closeModal = () => {
             />
         </div>
 
+        <div
+            v-if="allProjects.length > visibleProjects.length"
+            class="mt-8 flex justify-center sm:mt-0"
+        >
+            <button
+                type="button"
+                class="inline-flex items-center gap-2 border border-zinc-300 px-5 py-2.5 text-xs font-bold uppercase tracking-widest text-zinc-900 transition-colors hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-100 dark:hover:bg-zinc-800"
+                @click="galleryOpen = true"
+            >
+                View all projects
+                <span class="font-mono text-[10px] text-zinc-500">({{ allProjects.length }})</span>
+            </button>
+        </div>
+
         <ProjectDetailDialog
             v-if="selectedProject"
             :project="selectedProject"
             @close="closeModal"
         />
+        <ProjectGallery :projects="allProjects" :open="galleryOpen" @close="galleryOpen = false" />
     </section>
 </template>
 
