@@ -1,4 +1,5 @@
 import type { ProjectInput } from '@/types'
+import { toThumbnailUrl } from '@/utils/media'
 import { projectDescriptions } from './projectDescriptions'
 
 const projectsRaw: ProjectInput[] = [
@@ -37,32 +38,6 @@ const projectsRaw: ProjectInput[] = [
             'https://i.imgur.com/YthicnP.png',
             'https://i.imgur.com/UaeWVps.png',
         ],
-        thumbnailImages: [
-            'https://i.imgur.com/HWShNcNl.jpg',
-            'https://i.imgur.com/gVEP22Wl.jpg',
-            'https://i.imgur.com/IfvoXecl.jpg',
-            'https://i.imgur.com/V7zHtqhl.jpg',
-            'https://i.imgur.com/8H2O6cnl.jpg',
-            'https://i.imgur.com/8GZpl3gl.jpg',
-            'https://i.imgur.com/IiTFPONl.jpg',
-            'https://i.imgur.com/Q1cJbQHl.jpg',
-            'https://i.imgur.com/QCuNFyFl.jpg',
-            'https://i.imgur.com/ueq7JUDl.jpg',
-            'https://i.imgur.com/xd9w801l.jpg',
-            'https://i.imgur.com/aC9y2e7l.jpg',
-            'https://i.imgur.com/QCuNFyFl.jpg',
-            'https://i.imgur.com/aC9y2e7l.jpg',
-            'https://i.imgur.com/sbg1cdBl.jpg',
-            'https://i.imgur.com/J8dKguLl.jpg',
-            'https://i.imgur.com/w5MIvgPl.jpg',
-            'https://i.imgur.com/efZ2NSDl.jpg',
-            'https://i.imgur.com/3IvKTtOl.jpg',
-            'https://i.imgur.com/VEGml8Ol.jpg',
-            'https://i.imgur.com/axwApcCl.jpg',
-            'https://i.imgur.com/UxWE16nl.jpg',
-            'https://i.imgur.com/YthicnPl.jpg',
-            'https://i.imgur.com/UaeWVpsl.jpg',
-        ],
     },
     {
         id: '02',
@@ -84,17 +59,6 @@ const projectsRaw: ProjectInput[] = [
             'https://i.imgur.com/yB1yjdi.png',
             'https://i.imgur.com/bSIoUsx.png',
         ],
-        thumbnailImages: [
-            'https://i.imgur.com/In9uxk5l.jpg',
-            'https://i.imgur.com/F97nkzQl.jpg',
-            'https://i.imgur.com/n0WeJFZl.jpg',
-            'https://i.imgur.com/3o0aYgXl.jpg',
-            'https://i.imgur.com/Urqvdkfl.jpg',
-            'https://i.imgur.com/XVHfFMIl.jpg',
-            'https://i.imgur.com/18M8pGSl.jpg',
-            'https://i.imgur.com/yB1yjdil.jpg',
-            'https://i.imgur.com/bSIoUsxl.jpg',
-        ],
     },
     {
         id: '03',
@@ -106,7 +70,6 @@ const projectsRaw: ProjectInput[] = [
             'Admin dashboard mockup. Data viz widgets, stat cards, clean modular layout.\n\nThe layout leans on a modular grid of stat cards and data visualization widgets, keeping the hierarchy clean and the sections easy to rearrange.',
         demoUrl: '',
         images: ['https://i.imgur.com/Mgumjsh.png'],
-        thumbnailImages: ['https://i.imgur.com/Mgumjshl.jpg'],
     },
     {
         id: '04',
@@ -125,14 +88,6 @@ const projectsRaw: ProjectInput[] = [
             'https://i.imgur.com/WndLUEE.jpg',
             'https://i.imgur.com/8LUYreL.jpg',
         ],
-        thumbnailImages: [
-            'https://i.imgur.com/ITLaKBGl.jpg',
-            'https://i.imgur.com/mdZgHS7l.jpg',
-            'https://i.imgur.com/SdEZmlSl.jpg',
-            'https://i.imgur.com/AHUcZvxl.jpg',
-            'https://i.imgur.com/WndLUEEl.jpg',
-            'https://i.imgur.com/8LUYreLl.jpg',
-        ],
     },
     {
         id: '05',
@@ -144,7 +99,6 @@ const projectsRaw: ProjectInput[] = [
             'Real-time browser-based queuing system built for a financial services firm with a fixed set of 3 services and 2 windows each.\n\nThe scope was deliberately narrow with three services and two windows, so the interface stays focused on what the staff actually do. Admins and managers maintain service names, window labels, and staff accounts, while database-level locking and transactions keep every display board in agreement.',
         demoUrl: '',
         images: ['https://i.imgur.com/jRoRUkY.png', 'https://i.imgur.com/vG16jPx.png'],
-        thumbnailImages: ['https://i.imgur.com/jRoRUkYl.jpg', 'https://i.imgur.com/vG16jPxl.jpg'],
     },
     {
         id: '06',
@@ -161,13 +115,6 @@ const projectsRaw: ProjectInput[] = [
             'https://i.imgur.com/PhgAJ3w.png',
             'https://i.imgur.com/kD9tM4m.png',
             'https://i.imgur.com/HIXCoPT.png',
-        ],
-        thumbnailImages: [
-            'https://i.imgur.com/2VTuoX9l.jpg',
-            'https://i.imgur.com/XzQfzl6l.jpg',
-            'https://i.imgur.com/PhgAJ3wl.jpg',
-            'https://i.imgur.com/kD9tM4ml.jpg',
-            'https://i.imgur.com/HIXCoPTl.jpg',
         ],
     },
     {
@@ -188,15 +135,6 @@ const projectsRaw: ProjectInput[] = [
             'https://i.imgur.com/MvVeVhV.png',
             'https://i.imgur.com/17VdRd7.png',
         ],
-        thumbnailImages: [
-            'https://i.imgur.com/WChuQHcl.jpg',
-            'https://i.imgur.com/xfZyYlVl.jpg',
-            'https://i.imgur.com/S63iR16l.jpg',
-            'https://i.imgur.com/tB1RfsGl.jpg',
-            'https://i.imgur.com/DGqQU1jl.jpg',
-            'https://i.imgur.com/MvVeVhVl.jpg',
-            'https://i.imgur.com/17VdRd7l.jpg',
-        ],
     },
     {
         id: '08',
@@ -214,13 +152,6 @@ const projectsRaw: ProjectInput[] = [
             'https://i.imgur.com/0rW6eoB.png',
             'https://i.imgur.com/zYBGIl7.png',
         ],
-        thumbnailImages: [
-            'https://i.imgur.com/pwGE7dxl.jpg',
-            'https://i.imgur.com/lKT6mOMl.jpg',
-            'https://i.imgur.com/Ry89nZtl.jpg',
-            'https://i.imgur.com/0rW6eoBl.jpg',
-            'https://i.imgur.com/zYBGIl7l.jpg',
-        ],
     },
     {
         id: '09',
@@ -236,12 +167,6 @@ const projectsRaw: ProjectInput[] = [
             'https://i.imgur.com/Sc5XV3z.png',
             'https://i.imgur.com/quw4qFJ.png',
             'https://i.imgur.com/t32gLCW.png',
-        ],
-        thumbnailImages: [
-            'https://i.imgur.com/0MPeJuNl.jpg',
-            'https://i.imgur.com/Sc5XV3zl.jpg',
-            'https://i.imgur.com/quw4qFJl.jpg',
-            'https://i.imgur.com/t32gLCWl.jpg',
         ],
     },
 
@@ -260,12 +185,6 @@ const projectsRaw: ProjectInput[] = [
             'https://i.imgur.com/vqSkINf.png',
             'https://i.imgur.com/VZO1khz.jpg',
         ],
-        thumbnailImages: [
-            'https://i.imgur.com/8m6dmGEl.jpg',
-            'https://i.imgur.com/qiI5x5Cl.jpg',
-            'https://i.imgur.com/vqSkINfl.jpg',
-            'https://i.imgur.com/VZO1khzl.jpg',
-        ],
     },
     {
         id: '11',
@@ -277,7 +196,6 @@ const projectsRaw: ProjectInput[] = [
             'An investigative puzzle game that tests your knowledge of browser internals, DevTools, and web architecture. Inspect the DOM, read source code, and execute JavaScript to solve puzzles hidden in plain sight.\n\nEvery puzzle lives inside the page it belongs to, so solving one means inspecting the DOM, reading the scripts that ship with the app, or running a snippet of JavaScript in the console.',
         demoUrl: 'https://read-the-source.onrender.com/',
         images: ['https://i.imgur.com/U21DBqY.png', 'https://i.imgur.com/rSvhaGn.png'],
-        thumbnailImages: ['https://i.imgur.com/U21DBqY.jpg', 'https://i.imgur.com/rSvhaGnl.jpg'],
     },
     {
         id: '12',
@@ -297,15 +215,6 @@ const projectsRaw: ProjectInput[] = [
             'https://i.imgur.com/zlhWBLE.png',
             'https://i.imgur.com/oR9CY2v.png',
         ],
-        thumbnailImages: [
-            'https://i.imgur.com/iDvqk6wl.jpg',
-            'https://i.imgur.com/Xi5T1gnl.jpg',
-            'https://i.imgur.com/imLxQq6l.jpg',
-            'https://i.imgur.com/dDpoxdwl.jpg',
-            'https://i.imgur.com/OzPZMxBl.jpg',
-            'https://i.imgur.com/zlhWBLEl.jpg',
-            'https://i.imgur.com/oR9CY2vl.jpg',
-        ],
     },
     {
         id: '13',
@@ -323,14 +232,6 @@ const projectsRaw: ProjectInput[] = [
             'https://i.imgur.com/n4yXB9P.png',
             'https://i.imgur.com/mHBIalh.png',
             'https://i.imgur.com/ddtDWZE.png',
-        ],
-        thumbnailImages: [
-            'https://i.imgur.com/Z3z1O7ol.jpg',
-            'https://i.imgur.com/sOaKhgYl.jpg',
-            'https://i.imgur.com/3CvLp1El.jpg',
-            'https://i.imgur.com/n4yXB9Pl.jpg',
-            'https://i.imgur.com/mHBIalhl.jpg',
-            'https://i.imgur.com/ddtDWZEl.jpg',
         ],
     },
     {
@@ -352,16 +253,6 @@ const projectsRaw: ProjectInput[] = [
             'https://i.imgur.com/lmAZmAq.png',
             'https://i.imgur.com/N8x0MMN.png',
         ],
-        thumbnailImages: [
-            'https://i.imgur.com/tMNNqqwl.jpg',
-            'https://i.imgur.com/Dd1k26dl.jpg',
-            'https://i.imgur.com/G8qE2dzl.jpg',
-            'https://i.imgur.com/m7JdnLcl.jpg',
-            'https://i.imgur.com/beLLzGWl.jpg',
-            'https://i.imgur.com/wxDWjD9l.jpg',
-            'https://i.imgur.com/lmAZmAql.jpg',
-            'https://i.imgur.com/N8x0MMNl.jpg',
-        ],
     },
     {
         id: '15',
@@ -377,15 +268,11 @@ const projectsRaw: ProjectInput[] = [
             'https://i.imgur.com/xFU6pp5.png',
             'https://i.imgur.com/VSclI0n.png',
         ],
-        thumbnailImages: [
-            'https://i.imgur.com/xnyussDl.jpg',
-            'https://i.imgur.com/xFU6pp5l.jpg',
-            'https://i.imgur.com/VSclI0nl.jpg',
-        ],
     },
 ]
 
 export const projects = projectsRaw.map((p) => ({
     ...p,
+    thumbnailImages: p.images.map(toThumbnailUrl),
     descriptionHtml: projectDescriptions[p.id] ?? '',
 }))

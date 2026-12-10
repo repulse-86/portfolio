@@ -27,7 +27,7 @@ export interface Project {
     thumbnailImages: string[]
 }
 
-export type ProjectInput = Omit<Project, 'descriptionHtml'>
+export type ProjectInput = Omit<Project, 'descriptionHtml' | 'thumbnailImages'>
 
 export interface ToastState {
     visible: boolean
