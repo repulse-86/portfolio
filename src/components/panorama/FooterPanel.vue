@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue'
 import type { PanoramaSection } from '@/types'
+import { useFooterHighlightCycle } from '@/composables/useFooterHighlightCycle'
 
 const emit = defineEmits<{
     navigate: [section: Exclude<PanoramaSection, 'footer'>]
@@ -35,7 +35,6 @@ const links: FooterLink[] = [
         label: 'tools',
         section: 'tools',
         dot: 'bg-brand-700',
-        breakBefore: true,
     },
     {
         label: 'contact',
@@ -45,58 +44,12 @@ const links: FooterLink[] = [
 ]
 
 const allItems = [...frameworks, ...links]
-const activeCycleIndex = ref<number>(0)
-const hoveredIndex = ref<number | null>(null)
 
-let cycleTimer: number | null = null
-let resumeTimeout: number | null = null
-
-const startCycle = () => {
-    if (cycleTimer) window.clearInterval(cycleTimer)
-    cycleTimer = window.setInterval(() => {
-        if (hoveredIndex.value === null) {
-            activeCycleIndex.value = (activeCycleIndex.value + 1) % allItems.length
-        }
-    }, 1800)
-}
-
-const handleMouseEnter = (idx: number) => {
-    hoveredIndex.value = idx
-    if (cycleTimer) {
-        window.clearInterval(cycleTimer)
-        cycleTimer = null
-    }
-    if (resumeTimeout) {
-        clearTimeout(resumeTimeout)
-        resumeTimeout = null
-    }
-}
-
-const handleMouseLeave = () => {
-    hoveredIndex.value = null
-    if (resumeTimeout) clearTimeout(resumeTimeout)
-    resumeTimeout = window.setTimeout(() => {
-        if (hoveredIndex.value === null) {
-            startCycle()
-        }
-    }, 2500)
-}
-
-const isItemActive = (idx: number) => {
-    return (
-        hoveredIndex.value === idx ||
-        (hoveredIndex.value === null && activeCycleIndex.value === idx)
-    )
-}
-
-onMounted(() => {
-    startCycle()
-})
-
-onUnmounted(() => {
-    if (cycleTimer) window.clearInterval(cycleTimer)
-    if (resumeTimeout) clearTimeout(resumeTimeout)
-})
+const {
+    isActive: isItemActive,
+    handleMouseEnter,
+    handleMouseLeave,
+} = useFooterHighlightCycle({ count: allItems.length })
 </script>
 
 <template>

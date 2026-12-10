@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useFooterHighlightCycle } from '@/composables/useFooterHighlightCycle'
+
 interface FooterLink {
     label: string
     href: string
@@ -6,13 +8,17 @@ interface FooterLink {
 }
 
 const links: FooterLink[] = [
-    { label: 'Home', href: '#top', activeColor: 'group-hover:bg-black dark:bg-white' },
-    { label: 'About', href: '#about', activeColor: 'group-hover:bg-tertiary' },
-    { label: 'Experience', href: '#experience', activeColor: 'group-hover:bg-primary' },
-    { label: 'Projects', href: '#projects', activeColor: 'group-hover:bg-success' },
-    { label: 'Tools', href: '#tools', activeColor: 'group-hover:bg-brand-700' },
-    { label: 'Contact', href: '#contact', activeColor: 'group-hover:bg-white' },
+    { label: 'Home', href: '#top', activeColor: 'bg-black dark:bg-white' },
+    { label: 'About', href: '#about', activeColor: 'bg-tertiary' },
+    { label: 'Experience', href: '#experience', activeColor: 'bg-primary' },
+    { label: 'Projects', href: '#projects', activeColor: 'bg-success' },
+    { label: 'Tools', href: '#tools', activeColor: 'bg-brand-700' },
+    { label: 'Contact', href: '#contact', activeColor: 'bg-brand-600' },
 ]
+
+const { isActive, handleMouseEnter, handleMouseLeave } = useFooterHighlightCycle({
+    count: links.length,
+})
 </script>
 
 <template>
@@ -22,19 +28,26 @@ const links: FooterLink[] = [
         <div>
             <div
                 class="w-full text-left break-all leading-[0.8] tracking-tighter uppercase font-black"
+                @mouseleave="handleMouseLeave"
             >
-                <span v-for="link in links" :key="link.label" class="inline group">
+                <span v-for="(link, index) in links" :key="link.label" class="inline group">
                     <a
                         :href="link.href"
-                        class="text-6xl sm:text-[12vw] transition-all text-black/30 hover:text-black dark:text-white/20 dark:hover:text-white inline"
+                        :class="[
+                            'text-6xl sm:text-[12vw] transition-all inline',
+                            isActive(index)
+                                ? 'text-black dark:text-white'
+                                : 'text-black/30 hover:text-black dark:text-white/20 dark:hover:text-white',
+                        ]"
+                        @mouseenter="handleMouseEnter(index)"
                     >
                         {{ link.label }}
                     </a>
 
                     <span
                         :class="[
-                            'inline-block w-4 h-4 sm:w-[3vw] sm:h-[3vw] rounded-full bg-black/10 dark:bg-white/10 transition-colors duration-300 mx-2 sm:mx-[1vw]',
-                            link.activeColor,
+                            'inline-block w-4 h-4 sm:w-[3vw] sm:h-[3vw] rounded-full transition-colors duration-300 mx-2 sm:mx-[1vw]',
+                            isActive(index) ? link.activeColor : 'bg-black/10 dark:bg-white/10',
                         ]"
                     >
                     </span>
