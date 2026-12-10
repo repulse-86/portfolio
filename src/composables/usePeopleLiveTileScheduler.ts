@@ -8,6 +8,11 @@ export const TILE_SHADES = [
     darken(TILE_BASE_COLOR, 0.3),
     lighten(TILE_BASE_COLOR, 0.35),
 ] as const
+export const pickTileShade = (exclude?: string): string => {
+    const options = TILE_SHADES.filter((shade) => shade !== exclude)
+    return options[Math.floor(Math.random() * options.length)] ?? TILE_SHADES[0]
+}
+
 export const QUADRANTS = ['TL', 'TR', 'BL', 'BR'] as const
 export type Quadrant = (typeof QUADRANTS)[number]
 export type TilePhase = 'color' | 'logo' | 'clear'
@@ -48,11 +53,13 @@ export interface PeopleLiveTileSchedulerOptions {
     onStart?: (tile: PeopleLiveTile) => void
 }
 
+export const TILE_FLIP_MS = 950
+
 const DEFAULTS: PeopleLiveTileConfig = {
     chance: 0.45,
     staggerMin: 200,
     staggerMax: 1800,
-    duration: 950,
+    duration: TILE_FLIP_MS,
     gap: 1500,
     initialDelay: 800,
     emptyRetry: 2500,
@@ -95,10 +102,8 @@ export function createPeopleLiveTileScheduler({
     const startTimers = new Set<number>()
     const shown = new Set<number>()
 
-    const pickShade = (tile: PeopleLiveTile) => {
-        const exclude = tile.current.kind === 'color' ? tile.current.shade : null
-        return pick(TILE_SHADES.filter((shade) => shade !== exclude))
-    }
+    const pickShade = (tile: PeopleLiveTile) =>
+        pickTileShade(tile.current.kind === 'color' ? tile.current.shade : undefined)
 
     const pickLogo = (): number | null => {
         const unseen: number[] = []
