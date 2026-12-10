@@ -12,7 +12,7 @@ defineEmits<{
 </script>
 
 <template>
-    <div class="flex flex-1 min-h-0 flex-col pt-0 pb-8 sm:pt-6 w-full justify-between relative">
+    <div class="flex flex-1 min-h-0 flex-col pb-8 w-full justify-between relative">
         <div class="space-y-6 w-full">
             <h2
                 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-none lowercase"
