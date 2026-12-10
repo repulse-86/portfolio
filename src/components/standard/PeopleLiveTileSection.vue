@@ -11,8 +11,10 @@ import PeopleLiveTileGrid from '@/components/shared/PeopleLiveTileGrid.vue'
                 class="max-w-2xl text-sm leading-relaxed font-light text-zinc-600 dark:text-zinc-400"
             >
                 I work with HTML5, CSS3, JavaScript, TypeScript, PHP, and SQL, building with Vue.js,
-                React, Laravel, Spring Boot, and Node.js, styling with Tailwind CSS and Bootstrap,
-                storing data in MySQL and SQLite, and shipping with Git, GitHub, Docker, and Vite.
+                React, Laravel, Spring Boot, and Node.js, implementing real-time communication with
+                WebSockets, styling with Tailwind CSS and Bootstrap, storing data in MySQL and
+                SQLite, and shipping with Git, GitHub, Docker, and Vite. For Windows Phone 8.1
+                development, I use C#, XAML (WinRT), and .NET.
             </p>
         </div>
 

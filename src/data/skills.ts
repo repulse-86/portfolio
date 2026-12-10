@@ -2,19 +2,20 @@ import type { Skill } from '@/types'
 
 export const skills: Skill[] = [
     {
-        category: 'Frontend Styling & UI',
-        technologies: 'HTML5, CSS3, Tailwind CSS, JavaScript (ES6+), Bootstrap',
+        category: 'Frontend Development',
+        technologies:
+            'HTML5, CSS3, JavaScript (ES6+), TypeScript, Vue.js, React, Tailwind CSS, Bootstrap',
     },
     {
-        category: 'Frontend Frameworks & Scripting',
-        technologies: 'JavaScript (ES6+), TypeScript, Vue.js, React',
+        category: 'Backend Development & APIs',
+        technologies: 'PHP, Java, C#, Laravel, Spring Boot, Node.js, REST APIs, WebSockets',
     },
     {
-        category: 'Backend Development & Databases',
-        technologies: 'Laravel, Spring Boot, REST APIs, MySQL, SQLite',
+        category: 'Desktop Application Development',
+        technologies: 'JavaFX, C#, XAML (WinRT), .NET',
     },
     {
-        category: 'Tools, DevOps & Deployment',
-        technologies: 'Git, GitHub, GitHub CI/CD, Docker',
+        category: 'Databases & Development Tools',
+        technologies: 'MySQL, SQLite, Git, GitHub, GitHub CI/CD, Docker, Vite',
     },
 ]
