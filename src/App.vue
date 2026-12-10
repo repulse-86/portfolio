@@ -13,6 +13,7 @@ import HeroSection from '@/components/standard/HeroSection.vue'
 import AboutSection from '@/components/standard/AboutSection.vue'
 import ExperienceSection from '@/components/standard/ExperienceSection.vue'
 import ProjectsSection from '@/components/standard/ProjectsSection.vue'
+import PeopleLiveTileSection from '@/components/standard/PeopleLiveTileSection.vue'
 import ContactSection from '@/components/standard/ContactSection.vue'
 import PanoramaView from '@/components/panorama/PanoramaView.vue'
 import ToastNotification from '@/components/shared/ToastNotification.vue'
@@ -90,6 +91,7 @@ const handleSectionClick = (section: PanoramaSection) => {
                     :active-filter="activeFilter"
                     @filter="handleFilter"
                 />
+                <PeopleLiveTileSection />
                 <ContactSection :copy-btn-text="copyBtnText" @copy="copyEmailToClipboard" />
             </main>
 

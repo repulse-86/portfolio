@@ -8,6 +8,7 @@ import ContactPanel from './ContactPanel.vue'
 import FooterPanel from './FooterPanel.vue'
 import ProjectDetail from './ProjectDetail.vue'
 import ProjectGallery from '@/components/shared/ProjectGallery.vue'
+import PeopleLiveTileGrid from '@/components/shared/PeopleLiveTileGrid.vue'
 import ScrollHint from './ScrollHint.vue'
 import { useTurnstileAnimation } from '@/composables/useTurnstileAnimation'
 import { useWheelPager } from '@/composables/useWheelPager'
@@ -243,9 +244,38 @@ defineExpose({ scrollToSection, scrollToStep: goToStep })
                 </section>
 
                 <section
-                    id="contact"
+                    id="tools"
                     class="shrink-0 snap-start flex flex-col mr-4 sm:mr-8 w-[85vw] sm:w-[50vw] h-full"
                     :style="{ '--intro-delay': sectionDelay(2 + introPageCount) }"
+                >
+                    <div class="panorama-intro-section flex flex-col h-full">
+                        <div class="flex flex-col h-full overflow-hidden">
+                            <div class="mb-4 flex items-baseline justify-between gap-4">
+                                <h2
+                                    class="text-2xl sm:text-3xl font-normal lowercase tracking-tight"
+                                >
+                                    techstack
+                                </h2>
+                            </div>
+                            <div class="space-y-6">
+                                <p
+                                    class="mt-4 text-xs sm:text-sm leading-relaxed font-light text-zinc-400"
+                                >
+                                    I work with HTML5, CSS3, JavaScript, TypeScript, PHP, and SQL,
+                                    building with Vue.js, React, Laravel, Spring Boot, and Node.js,
+                                    styling with Tailwind CSS and Bootstrap, storing data in MySQL
+                                    and SQLite, and shipping with Git, GitHub, Docker, and Vite.
+                                </p>
+                                <PeopleLiveTileGrid />
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section
+                    id="contact"
+                    class="shrink-0 snap-start flex flex-col mr-4 sm:mr-8 w-[85vw] sm:w-[50vw] h-full"
+                    :style="{ '--intro-delay': sectionDelay(3 + introPageCount) }"
                 >
                     <div class="panorama-intro-section flex flex-col h-full">
                         <div class="flex flex-col h-full overflow-y-auto">
@@ -264,7 +294,7 @@ defineExpose({ scrollToSection, scrollToStep: goToStep })
                 <section
                     id="footer"
                     class="shrink-0 snap-start flex flex-col mr-4 sm:mr-8 w-[85vw] sm:w-[50vw] h-full"
-                    :style="{ '--intro-delay': sectionDelay(3 + introPageCount) }"
+                    :style="{ '--intro-delay': sectionDelay(4 + introPageCount) }"
                 >
                     <div class="panorama-intro-section flex flex-col h-full">
                         <div class="flex flex-col h-full overflow-hidden">

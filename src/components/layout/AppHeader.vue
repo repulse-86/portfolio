@@ -32,10 +32,11 @@ const navLinks = computed<NavLink[]>(() => {
         href: '#experience',
     }
     const contact: NavLink = { label: 'Contact', section: 'contact', href: '#contact' }
+    const tools: NavLink = { label: 'Tools', section: 'tools', href: '#tools' }
 
     return props.panoramaMode
-        ? [about, projects, experience, contact]
-        : [about, experience, projects, contact]
+        ? [about, projects, experience, tools, contact]
+        : [about, experience, projects, tools, contact]
 })
 
 const isActive = (link: NavLink) => props.activeSection === link.section

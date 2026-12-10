@@ -10,6 +10,7 @@ const links: FooterLink[] = [
     { label: 'About', href: '#about', activeColor: 'group-hover:bg-tertiary' },
     { label: 'Experience', href: '#experience', activeColor: 'group-hover:bg-primary' },
     { label: 'Projects', href: '#projects', activeColor: 'group-hover:bg-success' },
+    { label: 'Tools', href: '#tools', activeColor: 'group-hover:bg-brand-700' },
     { label: 'Contact', href: '#contact', activeColor: 'group-hover:bg-white' },
 ]
 </script>

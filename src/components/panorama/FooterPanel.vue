@@ -32,10 +32,15 @@ const links: FooterLink[] = [
     { label: 'experience', section: 'experience', dot: 'bg-primary' },
     { label: 'projects', section: 'projects', dot: 'bg-success' },
     {
+        label: 'tools',
+        section: 'tools',
+        dot: 'bg-brand-700',
+        breakBefore: true,
+    },
+    {
         label: 'contact',
         section: 'contact',
         dot: 'bg-brand-600',
-        breakBefore: true,
     },
 ]
 
