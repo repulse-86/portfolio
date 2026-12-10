@@ -1,36 +1,25 @@
 <script setup lang="ts">
 import { nextTick, ref, watch } from 'vue'
-import type { PanoramaSection, ProjectCategory } from '@/types'
+import type { PanoramaSection } from '@/types'
 import { skills } from '@/data/skills'
 import { experience } from '@/data/experience'
 import { projects } from '@/data/projects'
 import { useTheme } from '@/composables/useTheme'
 import { useClipboard } from '@/composables/useClipboard'
-import { useProjectFilter } from '@/composables/useProjectFilter'
 import AppHeader from '@/components/layout/AppHeader.vue'
 import AppFooter from '@/components/layout/AppFooter.vue'
-import HeroSection from '@/components/standard/HeroSection.vue'
-import AboutSection from '@/components/standard/AboutSection.vue'
-import ExperienceSection from '@/components/standard/ExperienceSection.vue'
-import ProjectsSection from '@/components/standard/ProjectsSection.vue'
-import PeopleLiveTileSection from '@/components/standard/PeopleLiveTileSection.vue'
-import ContactSection from '@/components/standard/ContactSection.vue'
+import StandardView from '@/components/standard/StandardView.vue'
 import PanoramaView from '@/components/panorama/PanoramaView.vue'
 import ToastNotification from '@/components/shared/ToastNotification.vue'
 import { email } from '@/data/site'
 
 const { toggleTheme } = useTheme()
 const { copyBtnText, toast, copyEmailToClipboard } = useClipboard(email)
-const { activeFilter, filteredProjects } = useProjectFilter(projects)
 
 const mobileMenuOpen = ref(false)
 const panoramaMode = ref(true)
 const activeSection = ref<PanoramaSection>('about')
 const panoramaRef = ref<InstanceType<typeof PanoramaView> | null>(null)
-
-const handleFilter = (category: ProjectCategory) => {
-    activeFilter.value = category
-}
 
 const togglePanorama = () => {
     panoramaMode.value = !panoramaMode.value
@@ -77,23 +66,15 @@ const handleSectionClick = (section: PanoramaSection) => {
         />
 
         <Transition name="view-slide">
-            <main
+            <StandardView
                 v-if="!panoramaMode"
                 key="normal"
-                class="mx-auto w-full max-w-5xl flex-grow space-y-24 px-6 py-12 md:space-y-32"
-            >
-                <HeroSection />
-                <AboutSection :skills="skills" />
-                <ExperienceSection :experience="experience" />
-                <ProjectsSection
-                    :projects="filteredProjects"
-                    :all-projects="projects"
-                    :active-filter="activeFilter"
-                    @filter="handleFilter"
-                />
-                <PeopleLiveTileSection />
-                <ContactSection :copy-btn-text="copyBtnText" @copy="copyEmailToClipboard" />
-            </main>
+                :skills="skills"
+                :experience="experience"
+                :projects="projects"
+                :copy-btn-text="copyBtnText"
+                @copy="copyEmailToClipboard"
+            />
 
             <PanoramaView
                 v-else
