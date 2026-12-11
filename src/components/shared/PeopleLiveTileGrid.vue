@@ -29,28 +29,31 @@ const tiles = reactive<PeopleLiveTile[]>(
             current: { kind: 'color', shade },
             next: { kind: 'color', shade },
             animating: false,
-            animMs: TILE_FLIP_MS,
+            animDelay: 0,
             locked: false,
         }
     }),
 )
 
-const finishTimers = new Map<number, number>()
+let watchdog: number | null = null
 
 const finishTile = (tile: PeopleLiveTile) => {
     if (!tile.animating) return
-    const timer = finishTimers.get(tile.id)
-    if (timer !== undefined) {
-        window.clearTimeout(timer)
-        finishTimers.delete(tile.id)
-    }
     tile.current = tile.next
     tile.animating = false
 }
 
-const onStart = (tile: PeopleLiveTile) => {
-    const timer = window.setTimeout(() => finishTile(tile), tile.animMs + 250)
-    finishTimers.set(tile.id, timer)
+const settleTiles = () => {
+    if (watchdog !== null) {
+        window.clearTimeout(watchdog)
+        watchdog = null
+    }
+    tiles.forEach(finishTile)
+}
+
+const onBatch = (span: number) => {
+    if (watchdog !== null) window.clearTimeout(watchdog)
+    watchdog = window.setTimeout(settleTiles, span + 250)
 }
 
 const setTile = (id: number, state: TileFaceState) => {
@@ -73,7 +76,7 @@ const seedStaticTiles = () => {
         setTile(id, {
             kind: 'logo',
             logo: index % techLogos.length,
-            shade: tile.current.kind === 'color' ? tile.current.shade : TILE_SHADES[0],
+            shade: tile.current.kind === 'color' ? tile.current.shade : 0,
         })
     })
 }
@@ -86,23 +89,13 @@ const scheduler = usePeopleLiveTileScheduler({
     rows: ROWS,
     poolSize: techLogos.length,
     revealTarget: REVEAL_TARGET,
-    onStart,
+    onBatch,
 })
 
 const rootRef = ref<HTMLElement | null>(null)
 
 let observer: InstanceType<typeof window.IntersectionObserver> | null = null
 let inView = false
-
-const settleTiles = () => {
-    finishTimers.forEach((timer) => window.clearTimeout(timer))
-    finishTimers.clear()
-    tiles.forEach((tile) => {
-        if (!tile.animating) return
-        tile.current = tile.next
-        tile.animating = false
-    })
-}
 
 const pause = () => {
     settleTiles()
@@ -154,8 +147,8 @@ onUnmounted(() => {
     observer = null
     document.removeEventListener('visibilitychange', onVisibilityChange)
     scheduler.destroy()
-    finishTimers.forEach((timer) => window.clearTimeout(timer))
-    finishTimers.clear()
+    if (watchdog !== null) window.clearTimeout(watchdog)
+    watchdog = null
 })
 </script>
 

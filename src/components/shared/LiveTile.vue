@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed, type Component } from 'vue'
 import {
-    TILE_SHADES,
     type PeopleLiveTile,
     type Quadrant,
     type TileFaceState,
+    type TileShade,
 } from '@/composables/usePeopleLiveTileScheduler'
 import { techLogos, type TechLogo } from '@/data/techLogos'
 
@@ -18,13 +18,8 @@ const emit = defineEmits<{
 
 const techLogo = (logo: number): TechLogo => techLogos[logo] ?? (techLogos[0] as TechLogo)
 
-const shadeIndex = (shade: string) => {
-    const index = (TILE_SHADES as readonly string[]).indexOf(shade)
-    return index === -1 ? 0 : index
-}
-
 type FaceView =
-    | { kind: 'color'; shadeIndex: number; style: undefined }
+    | { kind: 'color'; shade: TileShade; style: undefined }
     | {
           kind: 'logo'
           style: { backgroundColor: string }
@@ -42,7 +37,7 @@ type FaceView =
 const faceViews = computed<FaceView[]>(() =>
     [props.tile.current, props.tile.next].map((state: TileFaceState): FaceView => {
         if (state.kind === 'color') {
-            return { kind: 'color', shadeIndex: shadeIndex(state.shade), style: undefined }
+            return { kind: 'color', shade: state.shade, style: undefined }
         }
 
         const logo = techLogo(state.logo)
@@ -65,37 +60,51 @@ const faceViews = computed<FaceView[]>(() =>
     }),
 )
 
-const QUADRANT_STYLE: Record<Quadrant, { left: string; top: string }> = {
-    TL: { left: '0%', top: '0%' },
-    TR: { left: '-100%', top: '0%' },
-    BL: { left: '0%', top: '-100%' },
-    BR: { left: '-100%', top: '-100%' },
+const flippingElement = (event: AnimationEvent): HTMLElement | null =>
+    event.animationName.includes('tile-flip')
+        ? (event.currentTarget as HTMLElement).parentElement
+        : null
+
+const onAnimationStart = (event: AnimationEvent) => {
+    flippingElement(event)?.classList.add('is-flipping')
 }
 
-const quadrantStyle = (quadrant: Quadrant) => QUADRANT_STYLE[quadrant]
+const onAnimationStop = (event: AnimationEvent) => {
+    flippingElement(event)?.classList.remove('is-flipping')
+}
 
 const onAnimationEnd = (event: AnimationEvent) => {
     if (!event.animationName.includes('tile-flip')) return
+    onAnimationStop(event)
     emit('finished')
 }
 </script>
 
 <template>
-    <div class="tile aspect-square" :class="{ 'is-animating': tile.animating }">
-        <div class="tile-inner" @animationend="onAnimationEnd">
+    <div
+        class="tile aspect-square"
+        :class="{ 'is-animating': tile.animating }"
+        :style="{ '--anim-delay': `${tile.animDelay}ms` }"
+    >
+        <div
+            class="tile-inner"
+            @animationstart="onAnimationStart"
+            @animationend="onAnimationEnd"
+            @animationcancel="onAnimationStop"
+        >
             <div
                 v-for="(face, faceIndex) in faceViews"
                 :key="faceIndex"
                 v-memo="[face]"
                 class="tile-face"
                 :class="{ 'tile-face--back': faceIndex === 1 }"
-                :data-shade="face.kind === 'color' ? face.shadeIndex : undefined"
+                :data-shade="face.kind === 'color' ? face.shade : undefined"
                 :style="face.style"
             >
                 <div
                     v-if="face.kind === 'logoQuadrant'"
                     class="absolute h-[200%] w-[200%]"
-                    :style="quadrantStyle(face.quadrant)"
+                    :class="`quadrant-${face.quadrant}`"
                 >
                     <component
                         :is="face.component"
@@ -133,9 +142,13 @@ const onAnimationEnd = (event: AnimationEvent) => {
     transform-style: preserve-3d;
 }
 
-.tile.is-animating .tile-inner {
+.tile.is-flipping .tile-inner {
     will-change: transform;
+}
+
+.tile.is-animating .tile-inner {
     animation: tile-flip var(--anim-ms, 950ms) cubic-bezier(0.22, 0.75, 0.26, 0.94) forwards;
+    animation-delay: var(--anim-delay, 0ms);
 }
 
 .tile-face {
@@ -160,6 +173,26 @@ const onAnimationEnd = (event: AnimationEvent) => {
 
 .tile-face--back {
     transform: rotateX(180deg);
+}
+
+.quadrant-TL {
+    top: 0;
+    left: 0;
+}
+
+.quadrant-TR {
+    top: 0;
+    left: -100%;
+}
+
+.quadrant-BL {
+    top: -100%;
+    left: 0;
+}
+
+.quadrant-BR {
+    top: -100%;
+    left: -100%;
 }
 
 @keyframes tile-flip {

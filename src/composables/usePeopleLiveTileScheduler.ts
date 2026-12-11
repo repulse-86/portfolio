@@ -8,9 +8,13 @@ export const TILE_SHADES = [
     darken(TILE_BASE_COLOR, 0.3),
     lighten(TILE_BASE_COLOR, 0.35),
 ] as const
-export const pickTileShade = (exclude?: string): string => {
-    const options = TILE_SHADES.filter((shade) => shade !== exclude)
-    return options[Math.floor(Math.random() * options.length)] ?? TILE_SHADES[0]
+export type TileShade = 0 | 1 | 2
+
+const SHADE_OPTIONS: readonly TileShade[] = [0, 1, 2]
+
+export const pickTileShade = (exclude?: TileShade): TileShade => {
+    const options = SHADE_OPTIONS.filter((shade) => shade !== exclude)
+    return options[Math.floor(Math.random() * options.length)] ?? 0
 }
 
 export const QUADRANTS = ['TL', 'TR', 'BL', 'BR'] as const
@@ -18,8 +22,8 @@ export type Quadrant = (typeof QUADRANTS)[number]
 export type TilePhase = 'color' | 'logo' | 'clear'
 
 export type TileFaceState =
-    | { kind: 'color'; shade: string }
-    | { kind: 'logo'; logo: number; shade: string }
+    | { kind: 'color'; shade: TileShade }
+    | { kind: 'logo'; logo: number; shade: TileShade }
     | { kind: 'logoQuadrant'; logo: number; quadrant: Quadrant }
 
 export interface PeopleLiveTile {
@@ -27,7 +31,7 @@ export interface PeopleLiveTile {
     current: TileFaceState
     next: TileFaceState
     animating: boolean
-    animMs: number
+    animDelay: number
     locked: boolean
 }
 
@@ -50,7 +54,7 @@ export interface PeopleLiveTileSchedulerOptions {
     poolSize: number
     revealTarget?: number
     config?: Partial<PeopleLiveTileConfig>
-    onStart?: (tile: PeopleLiveTile) => void
+    onBatch?: (span: number) => void
 }
 
 export const TILE_FLIP_MS = 950
@@ -91,7 +95,7 @@ export function createPeopleLiveTileScheduler({
     poolSize,
     revealTarget = 12,
     config: overrides,
-    onStart,
+    onBatch,
 }: PeopleLiveTileSchedulerOptions) {
     const config: PeopleLiveTileConfig = { ...DEFAULTS, ...overrides }
     const target = Math.min(Math.max(1, revealTarget), poolSize)
@@ -99,7 +103,6 @@ export function createPeopleLiveTileScheduler({
     let running = false
     let phase: TilePhase = 'color'
     let batchTimer: number | null = null
-    const startTimers = new Set<number>()
     const shown = new Set<number>()
 
     const pickShade = (tile: PeopleLiveTile) =>
@@ -114,11 +117,6 @@ export function createPeopleLiveTileScheduler({
         const logo = pick(unseen)
         shown.add(logo)
         return logo
-    }
-
-    const clearStartTimers = () => {
-        startTimers.forEach((timer) => window.clearTimeout(timer))
-        startTimers.clear()
     }
 
     const scheduleBatch = (delay: number) => {
@@ -227,11 +225,10 @@ export function createPeopleLiveTileScheduler({
         return batch
     }
 
-    const fire = (tile: PeopleLiveTile, next: TileFaceState) => {
+    const fire = (tile: PeopleLiveTile, next: TileFaceState, delay: number) => {
         tile.next = next
-        tile.animMs = config.duration
+        tile.animDelay = delay
         tile.animating = true
-        onStart?.(tile)
     }
 
     const runBatch = () => {
@@ -256,18 +253,11 @@ export function createPeopleLiveTileScheduler({
         let offset = 0
         batch.forEach((item, index) => {
             if (index > 0) offset += rand(config.staggerMin, config.staggerMax)
-            if (offset === 0) {
-                fire(item.tile, item.next)
-                return
-            }
-            const timer = window.setTimeout(() => {
-                startTimers.delete(timer)
-                if (running) fire(item.tile, item.next)
-            }, offset)
-            startTimers.add(timer)
+            fire(item.tile, item.next, offset)
         })
 
         const span = offset + config.duration
+        onBatch?.(span)
 
         if (currentPhase === 'color') {
             phase = 'logo'
@@ -299,7 +289,6 @@ export function createPeopleLiveTileScheduler({
         running = false
         if (batchTimer !== null) window.clearTimeout(batchTimer)
         batchTimer = null
-        clearStartTimers()
     }
 
     return { start, stop, destroy: stop }
