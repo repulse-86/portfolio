@@ -47,7 +47,7 @@ const projectsRaw: ProjectInput[] = [
         pivotTitle: 'reddit',
         description:
             'Community-driven discussion platform built with Laravel, featuring threaded comments with nested replies, upvote/downvote mechanics for both posts and comments, and group-based community organization.\n\nGroups give every discussion a home, and nested threaded replies plus voting on posts and comments keep the most useful contributions visible. Around the feed, the platform adds color-coded personal notes, a shared pixel art canvas, cached popular and trending views, and activity leaderboards, all served through an Inertia-powered Vue SPA.',
-        demoUrl: 'https://dodgerblue-stingray-883983.hostingersite.com/',
+        demoUrl: 'https://discussit-9zbq.onrender.com',
         images: [
             'https://i.imgur.com/In9uxk5.png',
             'https://i.imgur.com/F97nkzQ.png',
