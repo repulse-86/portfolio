@@ -53,6 +53,7 @@ export interface PeopleLiveTileSchedulerOptions {
     rows: number
     poolSize: number
     revealTarget?: number
+    startPhase?: TilePhase
     config?: Partial<PeopleLiveTileConfig>
     onBatch?: (span: number) => void
 }
@@ -94,6 +95,7 @@ export function createPeopleLiveTileScheduler({
     rows,
     poolSize,
     revealTarget = 12,
+    startPhase = 'color',
     config: overrides,
     onBatch,
 }: PeopleLiveTileSchedulerOptions) {
@@ -101,7 +103,7 @@ export function createPeopleLiveTileScheduler({
     const target = Math.min(Math.max(1, revealTarget), poolSize)
 
     let running = false
-    let phase: TilePhase = 'color'
+    let phase: TilePhase = startPhase
     let batchTimer: number | null = null
     const shown = new Set<number>()
 

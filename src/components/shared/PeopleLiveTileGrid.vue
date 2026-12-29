@@ -89,6 +89,7 @@ const scheduler = usePeopleLiveTileScheduler({
     rows: ROWS,
     poolSize: techLogos.length,
     revealTarget: REVEAL_TARGET,
+    startPhase: 'logo',
     onBatch,
 })
 
