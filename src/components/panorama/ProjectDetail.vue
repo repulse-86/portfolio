@@ -205,7 +205,6 @@ onUnmounted(() => {
             :images="project.images"
             :index="lightboxIndex"
             :title="project.title"
-            :options="{ preventDefault: true }"
             @close="closeLightbox"
             @prev="prevImage"
             @next="nextImage"

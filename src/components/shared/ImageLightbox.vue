@@ -1,15 +1,10 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref, type MaybeRefOrGetter, toValue } from 'vue'
 
-interface LightboxOptions {
-    preventDefault?: boolean
-}
-
 const props = defineProps<{
     images: MaybeRefOrGetter<readonly string[]>
     index: number | null
     title: string
-    options?: LightboxOptions
 }>()
 
 const emit = defineEmits<{
@@ -27,27 +22,11 @@ const currentImage = computed(() => {
 
 const total = computed(() => toValue(props.images).length)
 
-const handleKeydown = (event: KeyboardEvent) => {
-    if (props.index === null) return
-
-    const isEscape = event.key === 'Escape'
-    const isPrevious = event.key === 'ArrowLeft'
-    const isNext = event.key === 'ArrowRight'
-    if (!isEscape && !isPrevious && !isNext) return
-
-    if (props.options?.preventDefault) event.preventDefault()
-    if (isEscape) emit('close')
-    else if (isPrevious) emit('prev')
-    else emit('next')
-}
-
 onMounted(() => {
-    document.addEventListener('keydown', handleKeydown)
     document.body.style.overflow = 'hidden'
 })
 
 onUnmounted(() => {
-    document.removeEventListener('keydown', handleKeydown)
     document.body.style.overflow = ''
 })
 
